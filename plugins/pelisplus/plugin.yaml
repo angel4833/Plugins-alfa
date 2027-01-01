@@ -5,9 +5,9 @@ metadata:
   version: v0.3.0
   developer: angel4833
   contactEmail: angel4833@example.com
-  issueTrackerUrl: https://github.com/angel4833/kinoyomi-plugins/issues
+  issueTrackerUrl: https://github.com/angel4833/Plugins-alfa/issues
   description: Proveedor multiservidor y multiidioma (Latino, Castellano, Subtitulado, Multi-Audio) de peliculas, series y anime desde pelisplus.la
-  updateUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/pelisplus/update.yaml
+  updateUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pelisplus/update.yaml
 providerData:
   iconUrl: https://pelisplus.la/wp-content/uploads/2025/07/cropped-pngtree-cute-doodle-of-letter-p-in-red-color-png-image_13223087-192x192.png
   serviceUrl: https://pelisplus.la

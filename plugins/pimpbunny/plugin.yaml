@@ -5,9 +5,9 @@ metadata:
   version: v0.3.2
   developer: angel4833
   contactEmail: angel4833@example.com
-  issueTrackerUrl: https://github.com/angel4833/kinoyomi-plugins/issues
+  issueTrackerUrl: https://github.com/angel4833/Plugins-alfa/issues
   description: Proveedor actualizado de pimpbunny.com (ordenamiento popular/latest/rating, categorias, modelos OnlyFans, canales/estudios, actores con avatar y headers verificados por stream) para Hedon Haven y KinoYomi
-  updateUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/pimpbunny/update.yaml
+  updateUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pimpbunny/update.yaml
 providerData:
   iconUrl: https://pimpbunny.com/favicon.ico
   serviceUrl: https://pimpbunny.com

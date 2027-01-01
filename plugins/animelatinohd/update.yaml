@@ -1,13 +1,13 @@
 apiVersion: 1
 version: v0.7.0
-downloadUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/animelatinohd/plugin.zip
-packageUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/animelatinohd/plugin.zip
-releaseUrl: https://github.com/angel4833/kinoyomi-plugins/releases/latest/download/animelatinohd-plugin.zip
-sha256Sum: a3eb4f9604b2f9208a9dc709c0ed3b05102d470b35bec5d26574f49dfa39f67b
+downloadUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/plugin.zip
+packageUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/plugin.zip
+releaseUrl: https://github.com/angel4833/Plugins-alfa/releases/latest/download/animelatinohd-plugin.zip
+sha256Sum: b7de4c9915a2bf720f1a94b42db8806a2afd48e6e4848ed79a990ae0cc988e08
 metadata:
   version: v0.7.0
   releaseNotes: 'v0.7.0: resolucion simultanea de multiples idiomas (Latino, Castellano, Subtitulado) y hasta 2 servidores compatibles por idioma en el selector de video, correccion de orden en busquedas para priorizar Temporada 1, indexacion cronologica multi-temporada en series con secuelas e identificador exacto de temporada/episodio.'
-  packageUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/animelatinohd/plugin.zip
-  downloadUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/animelatinohd/plugin.zip
-  releasePackageUrl: https://github.com/angel4833/kinoyomi-plugins/releases/latest/download/animelatinohd-plugin.zip
-  sha256Sum: a3eb4f9604b2f9208a9dc709c0ed3b05102d470b35bec5d26574f49dfa39f67b
+  packageUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/plugin.zip
+  downloadUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/plugin.zip
+  releasePackageUrl: https://github.com/angel4833/Plugins-alfa/releases/latest/download/animelatinohd-plugin.zip
+  sha256Sum: b7de4c9915a2bf720f1a94b42db8806a2afd48e6e4848ed79a990ae0cc988e08

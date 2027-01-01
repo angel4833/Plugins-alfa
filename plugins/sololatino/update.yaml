@@ -1,13 +1,13 @@
 apiVersion: 1
 version: v0.3.3
-downloadUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/sololatino/plugin.zip
-packageUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/sololatino/plugin.zip
-releaseUrl: https://github.com/angel4833/kinoyomi-plugins/releases/latest/download/sololatino-plugin.zip
-sha256Sum: f8693196d220bc34ef7b285d1f60964962bca69ce519977e07540e6bf10ea4ba
+downloadUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/plugin.zip
+packageUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/plugin.zip
+releaseUrl: https://github.com/angel4833/Plugins-alfa/releases/latest/download/sololatino-plugin.zip
+sha256Sum: 32dedf9715bfcc8273286a31dc4dd69d570a35d7c8037dbb7be42b0a8b5822d1
 metadata:
   version: v0.3.3
   releaseNotes: 'v0.3.3: soporte completo para VidHigh y FileSunny (/api/stream/tracking con cifrado AES-128-CBC), preservacion de playlists maestras HLS con pista de audio separada (#EXT-X-MEDIA TYPE=AUDIO), correccion del extractor de xupalace.org para ignorar anuncios VAST (go_to_playerVast / latgw.fun) y procesar siempre dataLink, y eliminacion de peticiones POST invalidas a /api/player (HTTP 405).'
-  packageUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/sololatino/plugin.zip
-  downloadUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/sololatino/plugin.zip
-  releasePackageUrl: https://github.com/angel4833/kinoyomi-plugins/releases/latest/download/sololatino-plugin.zip
-  sha256Sum: f8693196d220bc34ef7b285d1f60964962bca69ce519977e07540e6bf10ea4ba
+  packageUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/plugin.zip
+  downloadUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/plugin.zip
+  releasePackageUrl: https://github.com/angel4833/Plugins-alfa/releases/latest/download/sololatino-plugin.zip
+  sha256Sum: 32dedf9715bfcc8273286a31dc4dd69d570a35d7c8037dbb7be42b0a8b5822d1

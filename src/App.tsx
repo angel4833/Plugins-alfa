@@ -81,7 +81,7 @@ export default function App() {
   const [copiedKey, setCopiedKey] = useState<string>("");
 
   // Repository config & manifests state
-  const [repoInput, setRepoInput] = useState<string>("angel4833/kinoyomi-plugins");
+  const [repoInput, setRepoInput] = useState<string>("angel4833/Plugins-alfa");
   const [branchInput, setBranchInput] = useState<string>("main");
   const [githubManifest, setGithubManifest] = useState<RepositoryManifest | null>(null);
   const [localManifest, setLocalManifest] = useState<RepositoryManifest | null>(null);
@@ -1376,7 +1376,7 @@ export default function App() {
                     type="text"
                     value={repoInput}
                     onChange={(e) => setRepoInput(e.target.value)}
-                    placeholder="angel4833/kinoyomi-plugins"
+                    placeholder="angel4833/Plugins-alfa"
                     className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 focus:border-indigo-600 focus:outline-none"
                   />
                 </div>

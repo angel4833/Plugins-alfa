@@ -51,7 +51,7 @@ export interface RepositoryManifest {
 }
 
 const DEFAULT_CONFIG: RepoConfig = {
-  githubRepo: "angel4833/kinoyomi-plugins",
+  githubRepo: "angel4833/Plugins-alfa",
   branch: "main",
   name: "KinoYomi Plugins Repository",
   description:
