@@ -1,5 +1,3 @@
-var ANIMELATINOHD_RESOLVER_BASE = "https://ais-dev-emcj7yzbxw4232okunk5rt-715462187088.us-east1.run.app";
-
 // ==== START: ./plugin-src/bridge-functions.js ====
 /// Host bridge functions aligned with the Hedon Haven / KinoYomi QuickJS plugin contract.
 

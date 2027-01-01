@@ -3,11 +3,11 @@ version: v0.3.3
 downloadUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/plugin.zip
 packageUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/plugin.zip
 releaseUrl: https://github.com/angel4833/Plugins-alfa/releases/latest/download/sololatino-plugin.zip
-sha256Sum: 32dedf9715bfcc8273286a31dc4dd69d570a35d7c8037dbb7be42b0a8b5822d1
+sha256Sum: 2fcd908245c9a10c20cc763dd02f70d4292cf4b90405f62f53c3bf6d2b9e571e
 metadata:
   version: v0.3.3
   releaseNotes: 'v0.3.3: soporte completo para VidHigh y FileSunny (/api/stream/tracking con cifrado AES-128-CBC), preservacion de playlists maestras HLS con pista de audio separada (#EXT-X-MEDIA TYPE=AUDIO), correccion del extractor de xupalace.org para ignorar anuncios VAST (go_to_playerVast / latgw.fun) y procesar siempre dataLink, y eliminacion de peticiones POST invalidas a /api/player (HTTP 405).'
   packageUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/plugin.zip
   downloadUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/plugin.zip
   releasePackageUrl: https://github.com/angel4833/Plugins-alfa/releases/latest/download/sololatino-plugin.zip
-  sha256Sum: 32dedf9715bfcc8273286a31dc4dd69d570a35d7c8037dbb7be42b0a8b5822d1
+  sha256Sum: 2fcd908245c9a10c20cc763dd02f70d4292cf4b90405f62f53c3bf6d2b9e571e
