@@ -1,13 +1,5 @@
-apiVersion: 1
 version: v0.7.0
-downloadUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/plugin.zip
-packageUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/plugin.zip
-releaseUrl: https://github.com/angel4833/Plugins-alfa/releases/latest/download/animelatinohd-plugin.zip
-sha256Sum: 85c8a64cf7a74d1a808fabe85180be7ae7116c3fb185ef75f9bab1ab6a8f7add
-metadata:
-  version: v0.7.0
-  releaseNotes: 'v0.7.0: resolucion simultanea de multiples idiomas (Latino, Castellano, Subtitulado) y hasta 2 servidores compatibles por idioma en el selector de video, correccion de orden en busquedas para priorizar Temporada 1, indexacion cronologica multi-temporada en series con secuelas e identificador exacto de temporada/episodio.'
-  packageUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/plugin.zip
-  downloadUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/plugin.zip
-  releasePackageUrl: https://github.com/angel4833/Plugins-alfa/releases/latest/download/animelatinohd-plugin.zip
-  sha256Sum: 85c8a64cf7a74d1a808fabe85180be7ae7116c3fb185ef75f9bab1ab6a8f7add
+downloadUrl: animelatinohd/plugin.zip
+sha256Sum: bc8e846cf42f7aa5beff5af981029428a91dca9fbe3bc742192c78f77b42c468
+changelog:
+  - 'v0.7.0: resolucion simultanea de multiples idiomas (Latino, Castellano, Subtitulado) y hasta 2 servidores compatibles por idioma en el selector de video, correccion de orden en busquedas para priorizar Temporada 1, indexacion cronologica multi-temporada en series con secuelas e identificador exacto de temporada/episodio.'

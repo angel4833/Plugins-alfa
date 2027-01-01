@@ -1,0 +1,26 @@
+apiVersion: 1
+metadata:
+  codeName: com.angel4833.pelisplus
+  prettyName: Pelisplus
+  version: v0.3.0
+  developer: angel4833
+  contactEmail: angel4833@example.com
+  issueTrackerUrl: https://github.com/angel4833/Plugins-alfa/issues
+  description: Proveedor multiservidor y multiidioma (Latino, Castellano, Subtitulado, Multi-Audio) de peliculas, series y anime desde pelisplus.la
+  updateUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/pelisplus/update.yaml
+providerData:
+  iconUrl: https://pelisplus.la/wp-content/uploads/2025/07/cropped-pngtree-cute-doodle-of-letter-p-in-red-color-png-image_13223087-192x192.png
+  serviceUrl: https://pelisplus.la
+  handleUrls:
+    - https://pelisplus.la/
+    - https://pelisplus.la/peliculas/
+    - https://pelisplus.la/series/
+    - https://pelisplus.la/animes/
+    - https://pelisplus.la/episodio/
+    - https://pelisplus.la/search
+initialPageCounts:
+  initialHomePage: 0
+  initialSearchResultsPage: 0
+  initialCommentsPage: 0
+  initialVideoSuggestionsPage: 0
+  initialAuthorVideosPage: 0

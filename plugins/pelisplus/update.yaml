@@ -1,13 +1,5 @@
-apiVersion: 1
 version: v0.3.0
-downloadUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pelisplus/plugin.zip
-packageUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pelisplus/plugin.zip
-releaseUrl: https://github.com/angel4833/Plugins-alfa/releases/latest/download/pelisplus-plugin.zip
-sha256Sum: d285e6cd94f1b3f12a97998a112ebce97e4ff6cb52477aab564a90652ea91f2c
-metadata:
-  version: v0.3.0
-  releaseNotes: Preserved multi-audio; Resolved all distinct language buckets instead of stopping after the first working embed; Added pure-QuickJS extractors for VOE, VidHide, StreamWish, Filemoon, LuluStream, DoodStream, OK.ru, Embed69, and Xupalace; Added IMDb rescue fallback when Vimeos embeds are still encoding or unavailable; Removed ES2020 optional chaining and nullish coalescing for universal QuickJS compatibility
-  packageUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pelisplus/plugin.zip
-  downloadUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pelisplus/plugin.zip
-  releasePackageUrl: https://github.com/angel4833/Plugins-alfa/releases/latest/download/pelisplus-plugin.zip
-  sha256Sum: d285e6cd94f1b3f12a97998a112ebce97e4ff6cb52477aab564a90652ea91f2c
+downloadUrl: pelisplus/plugin.zip
+sha256Sum: c4b1ba87d8aec35c2c8567b11e79ff44b660d7587d0b1061f933c9afe2078387
+changelog:
+  - Preserved multi-audio; Resolved all distinct language buckets instead of stopping after the first working embed; Added pure-QuickJS extractors for VOE, VidHide, StreamWish, Filemoon, LuluStream, DoodStream, OK.ru, Embed69, and Xupalace; Added IMDb rescue fallback when Vimeos embeds are still encoding or unavailable; Removed ES2020 optional chaining and nullish coalescing for universal QuickJS compatibility

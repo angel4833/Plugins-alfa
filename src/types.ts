@@ -125,41 +125,60 @@ export interface RepoConfig {
   author: string;
 }
 
+export interface RepoPluginFiles {
+  zip: string;
+  bundle: string;
+  manifest: string;
+  update: string;
+}
+
 export interface RepoPluginEntry {
   id: PluginId;
   codeName: string;
   name: string;
   prettyName: string;
   version: string;
-  developer: string;
+  versionCode: number;
+  apiVersion: string;
   description: string;
-  iconUrl: string;
+  developer: string;
   serviceUrl: string;
+  iconUrl: string;
   handleUrls: string[];
-  path: string;
-  downloadUrl: string;
-  packageUrl: string;
-  zipUrl: string;
-  releaseZipUrl: string;
-  bundleUrl: string;
-  manifestUrl: string;
-  pluginYamlUrl: string;
-  updateUrl: string;
+  initialPageCounts: Record<string, number>;
+  capabilities: string[];
+  changelog: string[];
   sha256: string;
   sha256Sum: string;
   sizeBytes: number;
-  releaseNotes: string;
+  bundleBytes: number;
+  downloadUrl: string;
+  zipUrl: string;
+  bundleUrl: string;
+  manifestUrl: string;
+  updateUrl: string;
+  files: RepoPluginFiles;
 }
 
 export interface RepositoryManifest {
   schemaVersion: number;
   name: string;
   description: string;
-  author: string;
-  repository: string;
-  githubRepo: string;
-  branch: string;
-  updatedAt: string;
+  generatedAt: string;
+  repository: {
+    github: string | null;
+    branch: string;
+    mode: "relative" | "absolute";
+    baseUrl: string | null;
+  };
+  endpoints: {
+    manifest: string;
+    index: string;
+    pluginZipTemplate: string;
+    bundleTemplate: string;
+    updateYamlTemplate: string;
+  };
+  pluginsCount: number;
   plugins: RepoPluginEntry[];
 }
 

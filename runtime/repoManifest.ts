@@ -5,11 +5,18 @@ import * as yaml from "js-yaml";
 import { getPluginPaths, listPlugins, type PluginId } from "./pluginHost.js";
 
 export interface RepoConfig {
-  githubRepo: string; // e.g. "angel4833/kinoyomi-plugins"
+  githubRepo: string; // e.g. "angel4833/Plugins-alfa"
   branch: string;     // e.g. "main"
   name: string;
   description: string;
   author: string;
+}
+
+export interface RepoPluginFiles {
+  zip: string;
+  bundle: string;
+  manifest: string;
+  update: string;
 }
 
 export interface RepoPluginEntry {
@@ -18,35 +25,47 @@ export interface RepoPluginEntry {
   name: string;
   prettyName: string;
   version: string;
-  developer: string;
+  versionCode: number;
+  apiVersion: string;
   description: string;
-  iconUrl: string;
+  developer: string;
   serviceUrl: string;
+  iconUrl: string;
   handleUrls: string[];
-  path: string;
-  downloadUrl: string;
-  packageUrl: string;
-  zipUrl: string;
-  releaseZipUrl: string;
-  bundleUrl: string;
-  manifestUrl: string;
-  pluginYamlUrl: string;
-  updateUrl: string;
+  initialPageCounts: Record<string, number>;
+  capabilities: string[];
+  changelog: string[];
   sha256: string;
   sha256Sum: string;
   sizeBytes: number;
-  releaseNotes: string;
+  bundleBytes: number;
+  downloadUrl: string;
+  zipUrl: string;
+  bundleUrl: string;
+  manifestUrl: string;
+  updateUrl: string;
+  files: RepoPluginFiles;
 }
 
 export interface RepositoryManifest {
   schemaVersion: number;
   name: string;
   description: string;
-  author: string;
-  repository: string;
-  githubRepo: string;
-  branch: string;
-  updatedAt: string;
+  generatedAt: string;
+  repository: {
+    github: string | null;
+    branch: string;
+    mode: "relative" | "absolute";
+    baseUrl: string | null;
+  };
+  endpoints: {
+    manifest: string;
+    index: string;
+    pluginZipTemplate: string;
+    bundleTemplate: string;
+    updateYamlTemplate: string;
+  };
+  pluginsCount: number;
   plugins: RepoPluginEntry[];
 }
 
@@ -55,8 +74,57 @@ const DEFAULT_CONFIG: RepoConfig = {
   branch: "main",
   name: "KinoYomi Plugins Repository",
   description:
-    "Repositorio multi-plugin compatible con KinoYomi y Hedon Haven (Pelisplus, SoloLatino, PimpBunny, AnimeLatinoHD).",
+    "Repositorio de plugins compilados (plugin.zip, bundle.js, plugin.yaml, update.yaml) para KinoYomi y Hedon Haven.",
   author: "angel4833",
+};
+
+const PLUGIN_CAPABILITIES: Record<PluginId, string[]> = {
+  pelisplus: [
+    "home",
+    "search",
+    "suggestions",
+    "metadata",
+    "seasons",
+    "episodes",
+    "multiAudio",
+    "multiServer",
+    "streamHttpHeaders",
+  ],
+  sololatino: [
+    "home",
+    "search",
+    "suggestions",
+    "metadata",
+    "seasons",
+    "episodes",
+    "embed69",
+    "vidhigh",
+    "streamHttpHeaders",
+  ],
+  pimpbunny: [
+    "home",
+    "sortMode",
+    "search",
+    "suggestions",
+    "metadata",
+    "actors",
+    "models",
+    "channels",
+    "studios",
+    "genres",
+    "streamHttpHeaders",
+  ],
+  animelatinohd: [
+    "home",
+    "search",
+    "suggestions",
+    "metadata",
+    "seasons",
+    "episodes",
+    "multiAudio",
+    "multiServer",
+    "streamHttpHeaders",
+  ],
 };
 
 export function getRepoConfigPath(): string {
@@ -121,38 +189,47 @@ export function saveRepoConfig(config: RepoConfig): void {
   fs.writeFileSync(getRepoConfigPath(), JSON.stringify(config, null, 2) + "\n", "utf8");
 }
 
-function readZipDigestAndSize(zipPath: string): { sha256: string; sizeBytes: number } {
-  if (!fs.existsSync(zipPath)) {
+function parseVersionCode(version: string): number {
+  const m = String(version || "").match(/(\d+)\.(\d+)\.(\d+)/);
+  if (!m) return 1;
+  const major = Number.parseInt(m[1], 10) || 0;
+  const minor = Number.parseInt(m[2], 10) || 0;
+  const patch = Number.parseInt(m[3], 10) || 0;
+  return major * 10000 + minor * 100 + patch;
+}
+
+function readFileStats(filePath: string): { sha256: string; sizeBytes: number } {
+  if (!fs.existsSync(filePath)) {
     return { sha256: "", sizeBytes: 0 };
   }
-  const buf = fs.readFileSync(zipPath);
+  const buf = fs.readFileSync(filePath);
   return {
     sha256: crypto.createHash("sha256").update(buf).digest("hex"),
     sizeBytes: buf.length,
   };
 }
 
-function extractReleaseNotes(updateYamlPath: string, version: string): string {
-  if (!fs.existsSync(updateYamlPath)) return `Version ${version}`;
+function extractChangelog(updateYamlPath: string, version: string): string[] {
+  if (!fs.existsSync(updateYamlPath)) return [`Version ${version}`];
   try {
     const parsed = (yaml.load(fs.readFileSync(updateYamlPath, "utf8")) || {}) as Record<
       string,
       unknown
     >;
+    if (Array.isArray(parsed.changelog) && parsed.changelog.length > 0) {
+      return parsed.changelog.map((item) => String(item).trim()).filter(Boolean);
+    }
     const meta = (parsed.metadata || {}) as Record<string, unknown>;
     if (typeof meta.releaseNotes === "string" && meta.releaseNotes.trim()) {
-      return meta.releaseNotes.trim();
+      return [meta.releaseNotes.trim()];
     }
     if (typeof parsed.releaseNotes === "string" && parsed.releaseNotes.trim()) {
-      return parsed.releaseNotes.trim();
-    }
-    if (Array.isArray(parsed.changelog) && parsed.changelog.length > 0) {
-      return parsed.changelog.map((item) => String(item)).join("; ");
+      return [parsed.releaseNotes.trim()];
     }
   } catch {
     // ignore parse issues
   }
-  return `Version ${version}`;
+  return [`Version ${version}`];
 }
 
 export function syncPluginYamlFiles(
@@ -161,10 +238,8 @@ export function syncPluginYamlFiles(
   config: RepoConfig
 ): void {
   const paths = getPluginPaths(pluginId);
-  const rawBase = `https://raw.githubusercontent.com/${config.githubRepo}/${config.branch}/plugins/${pluginId}`;
+  const rawBase = `https://raw.githubusercontent.com/${config.githubRepo}/${config.branch}/public/repo/${pluginId}`;
   const repoHttp = `https://github.com/${config.githubRepo}`;
-  const releaseZipUrl = `${repoHttp}/releases/latest/download/${paths.zipFilename}`;
-  const rawZipUrl = `${rawBase}/plugin.zip`;
   const rawUpdateUrl = `${rawBase}/update.yaml`;
 
   let version = "v0.1.0";
@@ -186,26 +261,16 @@ export function syncPluginYamlFiles(
     );
   }
 
-  const releaseNotes = extractReleaseNotes(paths.updateYamlPath, version);
-  const unifiedUpdateYaml = {
-    apiVersion: 1.0,
+  const changelog = extractChangelog(paths.updateYamlPath, version);
+  const cleanUpdateYaml = {
     version,
-    downloadUrl: rawZipUrl,
-    packageUrl: rawZipUrl,
-    releaseUrl: releaseZipUrl,
+    downloadUrl: `${pluginId}/plugin.zip`,
     sha256Sum: zipSha256,
-    metadata: {
-      version,
-      releaseNotes,
-      packageUrl: rawZipUrl,
-      downloadUrl: rawZipUrl,
-      releasePackageUrl: releaseZipUrl,
-      sha256Sum: zipSha256,
-    },
+    changelog,
   };
   fs.writeFileSync(
     paths.updateYamlPath,
-    yaml.dump(unifiedUpdateYaml, { lineWidth: -1, noRefs: true }),
+    yaml.dump(cleanUpdateYaml, { lineWidth: -1, noRefs: true }),
     "utf8"
   );
 }
@@ -213,20 +278,30 @@ export function syncPluginYamlFiles(
 export function buildRepositoryManifest(options?: {
   config?: RepoConfig;
   serverBaseUrl?: string;
+  relativePrefix?: string; // e.g. "" for public/repo/plugins.json, or "public/repo/" for root plugins.json
+  mode?: "relative" | "absolute";
 }): RepositoryManifest {
   const config = options?.config || readRepoConfig();
+  const mode = options?.mode || (options?.serverBaseUrl ? "absolute" : "relative");
   const serverBase = String(options?.serverBaseUrl || "").replace(/\/+$/, "");
-  const rawRepoBase = `https://raw.githubusercontent.com/${config.githubRepo}/${config.branch}`;
-  const githubHttp = `https://github.com/${config.githubRepo}`;
+  const relativePrefix = options?.relativePrefix ?? "";
   const plugins = listPlugins();
 
   const entries: RepoPluginEntry[] = plugins.map((plugin) => {
     const paths = getPluginPaths(plugin.id);
-    const { sha256, sizeBytes } = readZipDigestAndSize(paths.zipOutPath);
-    const pluginRelBase = `plugins/${plugin.id}`;
-    const baseUrl = serverBase ? `${serverBase}/${pluginRelBase}` : `${rawRepoBase}/${pluginRelBase}`;
-    const releaseZipUrl = `${githubHttp}/releases/latest/download/${paths.zipFilename}`;
-    const releaseNotes = extractReleaseNotes(paths.updateYamlPath, plugin.version);
+    const zipStats = readFileStats(paths.zipOutPath);
+    const bundleStats = readFileStats(paths.bundleOutPath);
+    const changelog = extractChangelog(paths.updateYamlPath, plugin.version);
+
+    const basePath =
+      mode === "absolute" && serverBase
+        ? `${serverBase}/repo/${plugin.id}`
+        : `${relativePrefix}${plugin.id}`;
+
+    const zipRef = `${basePath}/plugin.zip`;
+    const bundleRef = `${basePath}/bundle.js`;
+    const manifestRef = `${basePath}/plugin.yaml`;
+    const updateRef = `${basePath}/update.yaml`;
 
     return {
       id: plugin.id,
@@ -234,24 +309,31 @@ export function buildRepositoryManifest(options?: {
       name: plugin.prettyName,
       prettyName: plugin.prettyName,
       version: plugin.version,
-      developer: plugin.developer,
+      versionCode: parseVersionCode(plugin.version),
+      apiVersion: plugin.apiVersion,
       description: plugin.description,
-      iconUrl: plugin.iconUrl,
+      developer: plugin.developer,
       serviceUrl: plugin.serviceUrl,
+      iconUrl: plugin.iconUrl,
       handleUrls: plugin.handleUrls,
-      path: pluginRelBase,
-      downloadUrl: `${baseUrl}/plugin.zip`,
-      packageUrl: `${baseUrl}/plugin.zip`,
-      zipUrl: `${baseUrl}/plugin.zip`,
-      releaseZipUrl,
-      bundleUrl: `${baseUrl}/bundle.js`,
-      manifestUrl: `${baseUrl}/plugin.yaml`,
-      pluginYamlUrl: `${baseUrl}/plugin.yaml`,
-      updateUrl: `${baseUrl}/update.yaml`,
-      sha256,
-      sha256Sum: sha256,
-      sizeBytes,
-      releaseNotes,
+      initialPageCounts: plugin.initialPageCounts,
+      capabilities: PLUGIN_CAPABILITIES[plugin.id] || ["home", "search", "metadata"],
+      changelog,
+      sha256: zipStats.sha256,
+      sha256Sum: zipStats.sha256,
+      sizeBytes: zipStats.sizeBytes,
+      bundleBytes: bundleStats.sizeBytes,
+      downloadUrl: zipRef,
+      zipUrl: zipRef,
+      bundleUrl: bundleRef,
+      manifestUrl: manifestRef,
+      updateUrl: updateRef,
+      files: {
+        zip: zipRef,
+        bundle: bundleRef,
+        manifest: manifestRef,
+        update: updateRef,
+      },
     };
   });
 
@@ -259,11 +341,21 @@ export function buildRepositoryManifest(options?: {
     schemaVersion: 1,
     name: config.name,
     description: config.description,
-    author: config.author,
-    repository: githubHttp,
-    githubRepo: config.githubRepo,
-    branch: config.branch,
-    updatedAt: new Date().toISOString(),
+    generatedAt: new Date().toISOString(),
+    repository: {
+      github: mode === "absolute" ? config.githubRepo : null,
+      branch: config.branch,
+      mode,
+      baseUrl: mode === "absolute" && serverBase ? `${serverBase}/repo` : null,
+    },
+    endpoints: {
+      manifest: "plugins.json",
+      index: "index.json",
+      pluginZipTemplate: `${mode === "relative" ? relativePrefix : ""}{id}/plugin.zip`,
+      bundleTemplate: `${mode === "relative" ? relativePrefix : ""}{id}/bundle.js`,
+      updateYamlTemplate: `${mode === "relative" ? relativePrefix : ""}{id}/update.yaml`,
+    },
+    pluginsCount: entries.length,
     plugins: entries,
   };
 }
@@ -271,22 +363,63 @@ export function buildRepositoryManifest(options?: {
 export function writeRepositoryIndexFiles(config?: RepoConfig): RepositoryManifest {
   const effectiveConfig = config || readRepoConfig();
   saveRepoConfig(effectiveConfig);
-  const manifest = buildRepositoryManifest({ config: effectiveConfig });
   const rootDir = process.cwd();
 
-  const jsonContent = JSON.stringify(manifest, null, 2) + "\n";
-  fs.writeFileSync(path.join(rootDir, "plugins.json"), jsonContent, "utf8");
-  fs.writeFileSync(path.join(rootDir, "repo.json"), jsonContent, "utf8");
-  fs.writeFileSync(path.join(rootDir, "index.json"), jsonContent, "utf8");
+  // 1. Copy compiled plugin artifacts into public/repo/{id}/ (exact layout verified in Plugin-x)
+  const publicRepoDir = path.join(rootDir, "public", "repo");
+  fs.mkdirSync(publicRepoDir, { recursive: true });
 
-  const yamlContent = yaml.dump(manifest, { lineWidth: -1, noRefs: true });
-  fs.writeFileSync(path.join(rootDir, "plugins.yaml"), yamlContent, "utf8");
+  const plugins = listPlugins();
+  for (const plugin of plugins) {
+    const paths = getPluginPaths(plugin.id);
+    const targetDir = path.join(publicRepoDir, plugin.id);
+    fs.mkdirSync(targetDir, { recursive: true });
+    if (fs.existsSync(paths.zipOutPath)) {
+      fs.copyFileSync(paths.zipOutPath, path.join(targetDir, "plugin.zip"));
+    }
+    if (fs.existsSync(paths.bundleOutPath)) {
+      fs.copyFileSync(paths.bundleOutPath, path.join(targetDir, "bundle.js"));
+    }
+    if (fs.existsSync(paths.pluginYamlPath)) {
+      fs.copyFileSync(paths.pluginYamlPath, path.join(targetDir, "plugin.yaml"));
+    }
+    if (fs.existsSync(paths.updateYamlPath)) {
+      fs.copyFileSync(paths.updateYamlPath, path.join(targetDir, "update.yaml"));
+    }
+  }
 
-  const rawRoot = `https://raw.githubusercontent.com/${effectiveConfig.githubRepo}/${effectiveConfig.branch}`;
-  const tableRows = manifest.plugins
+  // 2. Write public/repo/plugins.json & public/repo/index.json (relative {id}/plugin.zip paths, identical to Plugin-x)
+  const repoManifest = buildRepositoryManifest({
+    config: effectiveConfig,
+    relativePrefix: "",
+    mode: "relative",
+  });
+  const repoJsonContent = JSON.stringify(repoManifest, null, 2) + "\n";
+  fs.writeFileSync(path.join(publicRepoDir, "plugins.json"), repoJsonContent, "utf8");
+  fs.writeFileSync(path.join(publicRepoDir, "index.json"), repoJsonContent, "utf8");
+
+  // 3. Also write root plugins.json / repo.json / index.json / plugins.yaml pointing to public/repo/{id}/...
+  const rootManifest = buildRepositoryManifest({
+    config: effectiveConfig,
+    relativePrefix: "public/repo/",
+    mode: "relative",
+  });
+  const rootJsonContent = JSON.stringify(rootManifest, null, 2) + "\n";
+  fs.writeFileSync(path.join(rootDir, "plugins.json"), rootJsonContent, "utf8");
+  fs.writeFileSync(path.join(rootDir, "repo.json"), rootJsonContent, "utf8");
+  fs.writeFileSync(path.join(rootDir, "index.json"), rootJsonContent, "utf8");
+  fs.writeFileSync(
+    path.join(rootDir, "plugins.yaml"),
+    yaml.dump(repoManifest, { lineWidth: -1, noRefs: true }),
+    "utf8"
+  );
+
+  // 4. Generate README.md
+  const rawBase = `https://raw.githubusercontent.com/${effectiveConfig.githubRepo}/${effectiveConfig.branch}`;
+  const tableRows = repoManifest.plugins
     .map(
       (p) =>
-        `| ${p.prettyName} | \`${p.codeName}\` | \`${p.version}\` | [plugin.zip](${p.downloadUrl}) · [update.yaml](${p.updateUrl}) | \`${p.sha256.slice(0, 12)}...\` |`
+        `| ${p.prettyName} | \`${p.codeName}\` | \`${p.version}\` | [plugin.zip](${rawBase}/public/repo/${p.id}/plugin.zip) · [update.yaml](${rawBase}/public/repo/${p.id}/update.yaml) | \`${p.sha256.slice(0, 12)}...\` |`
     )
     .join("\n");
 
@@ -294,12 +427,12 @@ export function writeRepositoryIndexFiles(config?: RepoConfig): RepositoryManife
 
 ${effectiveConfig.description}
 
-## Conectar este repositorio en tu app
+## Conectar este repositorio en KinoYomi / Hedon Haven
 
-Usa cualquiera de las siguientes URLs de índice en tu aplicación (KinoYomi / Hedon Haven):
+> **Importante:** El repositorio de GitHub debe ser **Público** para que la app pueda descargar el índice y los \`.zip\` desde \`raw.githubusercontent.com\`.
 
-- **Índice JSON (recomendado):** \`${rawRoot}/plugins.json\`
-- **Alternativos:** \`${rawRoot}/repo.json\` · \`${rawRoot}/index.json\` · \`${rawRoot}/plugins.yaml\`
+- **Índice principal (formato Plugin-x / KinoYomi):** \`${rawBase}/public/repo/plugins.json\`
+- **Índice alternativo:** \`${rawBase}/public/repo/index.json\` · \`${rawBase}/plugins.json\`
 
 ## Plugins incluidos
 
@@ -310,13 +443,12 @@ ${tableRows}
 ## Compilar y actualizar el repositorio
 
 \`\`\`bash
-# Usa automáticamente GITHUB_REPO o repo.config.json
-GITHUB_REPO=tu-usuario/tu-repo npm run build:plugin
+bun run build:plugin
 \`\`\`
 
-Al hacer push a GitHub, el workflow de GitHub Actions (\`.github/workflows/build-plugins.yml\`) recompila automáticamente todos los \`plugin.zip\`, actualiza los índices y publica los assets en GitHub Releases.
+Al hacer push a GitHub, el workflow (\`.github/workflows/build-plugins.yml\`) recompila automáticamente todos los plugins con Bun y actualiza \`public/repo/\`, los índices y GitHub Releases.
 `;
   fs.writeFileSync(path.join(rootDir, "README.md"), readme, "utf8");
 
-  return manifest;
+  return repoManifest;
 }

@@ -2,27 +2,26 @@
 
 Repositorio multi-plugin compatible con KinoYomi y Hedon Haven (Pelisplus, SoloLatino, PimpBunny, AnimeLatinoHD).
 
-## Conectar este repositorio en tu app
+## Conectar este repositorio en KinoYomi / Hedon Haven
 
-Usa cualquiera de las siguientes URLs de índice en tu aplicación (KinoYomi / Hedon Haven):
+> **Importante:** El repositorio de GitHub debe ser **Público** para que la app pueda descargar el índice y los `.zip` desde `raw.githubusercontent.com`.
 
-- **Índice JSON (recomendado):** `https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins.json`
-- **Alternativos:** `https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/repo.json` · `https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/index.json` · `https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins.yaml`
+- **Índice principal (formato Plugin-x / KinoYomi):** `https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/plugins.json`
+- **Índice alternativo:** `https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/index.json` · `https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins.json`
 
 ## Plugins incluidos
 
 | Plugin | ID (`codeName`) | Versión | Descarga directa | SHA-256 |
 | --- | --- | --- | --- | --- |
-| Pelisplus | `com.angel4833.pelisplus` | `v0.3.0` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pelisplus/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pelisplus/update.yaml) | `d285e6cd94f1...` |
-| SoloLatino | `com.angel4833.sololatino` | `v0.3.3` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/update.yaml) | `2fcd908245c9...` |
-| PimpBunny | `com.angel4833.pimpbunny` | `v0.3.2` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pimpbunny/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pimpbunny/update.yaml) | `c62ef8cebde7...` |
-| AnimeLatinoHD | `com.angel4833.animelatinohd` | `v0.7.0` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/update.yaml) | `85c8a64cf7a7...` |
+| Pelisplus | `com.angel4833.pelisplus` | `v0.3.0` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/pelisplus/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/pelisplus/update.yaml) | `c4b1ba87d8ae...` |
+| SoloLatino | `com.angel4833.sololatino` | `v0.3.3` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/sololatino/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/sololatino/update.yaml) | `610cd37f5763...` |
+| PimpBunny | `com.angel4833.pimpbunny` | `v0.3.2` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/pimpbunny/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/pimpbunny/update.yaml) | `a9480d3cafa1...` |
+| AnimeLatinoHD | `com.angel4833.animelatinohd` | `v0.7.0` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/animelatinohd/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/animelatinohd/update.yaml) | `bc8e846cf42f...` |
 
 ## Compilar y actualizar el repositorio
 
 ```bash
-# Usa automáticamente GITHUB_REPO o repo.config.json
-GITHUB_REPO=tu-usuario/tu-repo npm run build:plugin
+bun run build:plugin
 ```
 
-Al hacer push a GitHub, el workflow de GitHub Actions (`.github/workflows/build-plugins.yml`) recompila automáticamente todos los `plugin.zip`, actualiza los índices y publica los assets en GitHub Releases.
+Al hacer push a GitHub, el workflow (`.github/workflows/build-plugins.yml`) recompila automáticamente todos los plugins con Bun y actualiza `public/repo/`, los índices y GitHub Releases.

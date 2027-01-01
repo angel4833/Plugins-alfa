@@ -1,0 +1,31 @@
+apiVersion: 1
+metadata:
+  codeName: com.angel4833.sololatino
+  prettyName: SoloLatino
+  version: v0.3.3
+  developer: angel4833
+  contactEmail: angel4833@example.com
+  issueTrackerUrl: https://github.com/angel4833/Plugins-alfa/issues
+  description: Proveedor de sololatino.net (peliculas, series, animes, doramas con cabeceras completas de navegador, antidetecion WebView/bot, sesion Laravel CSRF y respaldo Embed69/Xupalace)
+  updateUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/sololatino/update.yaml
+providerData:
+  iconUrl: https://sololatino.net/favicon.ico
+  serviceUrl: https://sololatino.net
+  handleUrls:
+    - https://sololatino.net/
+    - https://sololatino.net/peliculas
+    - https://sololatino.net/series
+    - https://sololatino.net/animes
+    - https://sololatino.net/doramas
+    - https://sololatino.net/pelicula/
+    - https://sololatino.net/serie/
+    - https://sololatino.net/anime/
+    - https://sololatino.net/dorama/
+    - https://sololatino.net/episodio/
+    - https://sololatino.net/buscar
+initialPageCounts:
+  initialHomePage: 0
+  initialSearchResultsPage: 0
+  initialCommentsPage: 0
+  initialVideoSuggestionsPage: 0
+  initialAuthorVideosPage: 0

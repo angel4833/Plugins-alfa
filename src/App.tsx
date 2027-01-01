@@ -1419,14 +1419,14 @@ export default function App() {
                   <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                     {[
                       {
-                        key: "gh-json",
-                        label: "Índice JSON en GitHub Raw (para conectar tu app)",
-                        url: `https://raw.githubusercontent.com/${githubManifest.githubRepo}/${githubManifest.branch}/plugins.json`,
+                        key: "gh-repo-json",
+                        label: "Índice principal KinoYomi (formato Plugin-x)",
+                        url: `https://raw.githubusercontent.com/${repoInput || "angel4833/Plugins-alfa"}/${branchInput || "main"}/public/repo/plugins.json`,
                       },
                       {
-                        key: "gh-repo-json",
-                        label: "Alternativo repo.json en GitHub Raw",
-                        url: `https://raw.githubusercontent.com/${githubManifest.githubRepo}/${githubManifest.branch}/repo.json`,
+                        key: "gh-json",
+                        label: "Índice alternativo en la raíz (plugins.json)",
+                        url: `https://raw.githubusercontent.com/${repoInput || "angel4833/Plugins-alfa"}/${branchInput || "main"}/plugins.json`,
                       },
                     ].map((entry) => (
                       <div key={entry.key} className="rounded-md border border-slate-200 bg-slate-50 p-3">
@@ -1453,14 +1453,14 @@ export default function App() {
                       </div>
                       <div className="mt-1.5 flex items-center justify-between gap-2">
                         <code className="truncate font-mono text-[11px] text-slate-900">
-                          {typeof window !== "undefined" ? `${window.location.origin}/plugins.json` : "/plugins.json"}
+                          {typeof window !== "undefined" ? `${window.location.origin}/repo/plugins.json` : "/repo/plugins.json"}
                         </code>
                         <button
                           type="button"
                           onClick={() =>
                             handleCopy(
                               "local-json",
-                              typeof window !== "undefined" ? `${window.location.origin}/plugins.json` : "/plugins.json"
+                              typeof window !== "undefined" ? `${window.location.origin}/repo/plugins.json` : "/repo/plugins.json"
                             )
                           }
                           className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 shrink-0 cursor-pointer"
@@ -1483,7 +1483,9 @@ export default function App() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100">
-                        {githubManifest.plugins.map((p) => (
+                        {githubManifest.plugins.map((p) => {
+                          const rawPluginBase = `https://raw.githubusercontent.com/${repoInput || "angel4833/Plugins-alfa"}/${branchInput || "main"}/public/repo/${p.id}`;
+                          return (
                           <tr key={p.id} className="hover:bg-slate-50">
                             <td className="px-3 py-2">
                               <div className="font-semibold text-slate-900">{p.prettyName}</div>
@@ -1497,7 +1499,7 @@ export default function App() {
                               <div className="inline-flex items-center gap-1.5">
                                 <button
                                   type="button"
-                                  onClick={() => handleCopy(`zip-${p.id}`, p.downloadUrl)}
+                                  onClick={() => handleCopy(`zip-${p.id}`, `${rawPluginBase}/plugin.zip`)}
                                   className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
                                 >
                                   <Copy className="h-3 w-3" />
@@ -1505,14 +1507,14 @@ export default function App() {
                                 </button>
                                 <button
                                   type="button"
-                                  onClick={() => handleCopy(`upd-${p.id}`, p.updateUrl)}
+                                  onClick={() => handleCopy(`upd-${p.id}`, `${rawPluginBase}/update.yaml`)}
                                   className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
                                 >
                                   <Copy className="h-3 w-3" />
                                   {copiedKey === `upd-${p.id}` ? "Copiado" : "update.yaml"}
                                 </button>
                                 <a
-                                  href={`/plugins/${p.id}/plugin.zip`}
+                                  href={`/repo/${p.id}/plugin.zip`}
                                   className="inline-flex items-center gap-1 rounded bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-slate-800"
                                 >
                                   <Download className="h-3 w-3" />
@@ -1521,7 +1523,8 @@ export default function App() {
                               </div>
                             </td>
                           </tr>
-                        ))}
+                          );
+                        })}
                       </tbody>
                     </table>
                   </div>

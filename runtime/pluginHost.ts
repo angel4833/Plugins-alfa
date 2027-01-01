@@ -157,12 +157,14 @@ export function listPlugins(): Array<{
   codeName: string;
   prettyName: string;
   version: string;
+  apiVersion: string;
   developer: string;
   iconUrl: string;
   serviceUrl: string;
   description: string;
   updateUrl: string;
   handleUrls: string[];
+  initialPageCounts: Record<string, number>;
 }> {
   const ids: PluginId[] = ["pelisplus", "sololatino", "pimpbunny", "animelatinohd"];
   return ids
@@ -173,11 +175,20 @@ export function listPlugins(): Array<{
       const parsed = (yaml.load(raw) as Record<string, Record<string, unknown>>) || {};
       const meta = parsed.metadata || {};
       const provider = parsed.providerData || {};
+      const rawPageCounts = (parsed.initialPageCounts || {}) as Record<string, unknown>;
+      const initialPageCounts: Record<string, number> = {
+        initialHomePage: Number(rawPageCounts.initialHomePage ?? 0),
+        initialSearchResultsPage: Number(rawPageCounts.initialSearchResultsPage ?? 0),
+        initialCommentsPage: Number(rawPageCounts.initialCommentsPage ?? 0),
+        initialVideoSuggestionsPage: Number(rawPageCounts.initialVideoSuggestionsPage ?? 0),
+        initialAuthorVideosPage: Number(rawPageCounts.initialAuthorVideosPage ?? 0),
+      };
       return {
         id,
         codeName: String(meta.codeName || id),
         prettyName: String(meta.prettyName || id),
         version: String(meta.version || "v0.1.0"),
+        apiVersion: String(parsed.apiVersion ?? "1.0"),
         developer: String(meta.developer || "angel4833"),
         iconUrl: String(provider.iconUrl || ""),
         serviceUrl: String(provider.serviceUrl || ""),
@@ -186,6 +197,7 @@ export function listPlugins(): Array<{
         handleUrls: Array.isArray(provider.handleUrls)
           ? provider.handleUrls.map((u) => String(u))
           : [],
+        initialPageCounts,
       };
     })
     .filter((item): item is NonNullable<typeof item> => item !== null);

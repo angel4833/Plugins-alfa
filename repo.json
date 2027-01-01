@@ -2,11 +2,21 @@
   "schemaVersion": 1,
   "name": "KinoYomi Plugins Repository",
   "description": "Repositorio multi-plugin compatible con KinoYomi y Hedon Haven (Pelisplus, SoloLatino, PimpBunny, AnimeLatinoHD).",
-  "author": "angel4833",
-  "repository": "https://github.com/angel4833/Plugins-alfa",
-  "githubRepo": "angel4833/Plugins-alfa",
-  "branch": "main",
-  "updatedAt": "2027-01-01T22:00:45.114Z",
+  "generatedAt": "2027-01-01T22:05:52.505Z",
+  "repository": {
+    "github": null,
+    "branch": "main",
+    "mode": "relative",
+    "baseUrl": null
+  },
+  "endpoints": {
+    "manifest": "plugins.json",
+    "index": "index.json",
+    "pluginZipTemplate": "public/repo/{id}/plugin.zip",
+    "bundleTemplate": "public/repo/{id}/bundle.js",
+    "updateYamlTemplate": "public/repo/{id}/update.yaml"
+  },
+  "pluginsCount": 4,
   "plugins": [
     {
       "id": "pelisplus",
@@ -14,10 +24,12 @@
       "name": "Pelisplus",
       "prettyName": "Pelisplus",
       "version": "v0.3.0",
-      "developer": "angel4833",
+      "versionCode": 300,
+      "apiVersion": "1",
       "description": "Proveedor multiservidor y multiidioma (Latino, Castellano, Subtitulado, Multi-Audio) de peliculas, series y anime desde pelisplus.la",
-      "iconUrl": "https://pelisplus.la/wp-content/uploads/2025/07/cropped-pngtree-cute-doodle-of-letter-p-in-red-color-png-image_13223087-192x192.png",
+      "developer": "angel4833",
       "serviceUrl": "https://pelisplus.la",
+      "iconUrl": "https://pelisplus.la/wp-content/uploads/2025/07/cropped-pngtree-cute-doodle-of-letter-p-in-red-color-png-image_13223087-192x192.png",
       "handleUrls": [
         "https://pelisplus.la/",
         "https://pelisplus.la/peliculas/",
@@ -26,19 +38,42 @@
         "https://pelisplus.la/episodio/",
         "https://pelisplus.la/search"
       ],
-      "path": "plugins/pelisplus",
-      "downloadUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pelisplus/plugin.zip",
-      "packageUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pelisplus/plugin.zip",
-      "zipUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pelisplus/plugin.zip",
-      "releaseZipUrl": "https://github.com/angel4833/Plugins-alfa/releases/latest/download/pelisplus-plugin.zip",
-      "bundleUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pelisplus/bundle.js",
-      "manifestUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pelisplus/plugin.yaml",
-      "pluginYamlUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pelisplus/plugin.yaml",
-      "updateUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pelisplus/update.yaml",
-      "sha256": "d285e6cd94f1b3f12a97998a112ebce97e4ff6cb52477aab564a90652ea91f2c",
-      "sha256Sum": "d285e6cd94f1b3f12a97998a112ebce97e4ff6cb52477aab564a90652ea91f2c",
-      "sizeBytes": 52843,
-      "releaseNotes": "Preserved multi-audio; Resolved all distinct language buckets instead of stopping after the first working embed; Added pure-QuickJS extractors for VOE, VidHide, StreamWish, Filemoon, LuluStream, DoodStream, OK.ru, Embed69, and Xupalace; Added IMDb rescue fallback when Vimeos embeds are still encoding or unavailable; Removed ES2020 optional chaining and nullish coalescing for universal QuickJS compatibility"
+      "initialPageCounts": {
+        "initialHomePage": 0,
+        "initialSearchResultsPage": 0,
+        "initialCommentsPage": 0,
+        "initialVideoSuggestionsPage": 0,
+        "initialAuthorVideosPage": 0
+      },
+      "capabilities": [
+        "home",
+        "search",
+        "suggestions",
+        "metadata",
+        "seasons",
+        "episodes",
+        "multiAudio",
+        "multiServer",
+        "streamHttpHeaders"
+      ],
+      "changelog": [
+        "Preserved multi-audio; Resolved all distinct language buckets instead of stopping after the first working embed; Added pure-QuickJS extractors for VOE, VidHide, StreamWish, Filemoon, LuluStream, DoodStream, OK.ru, Embed69, and Xupalace; Added IMDb rescue fallback when Vimeos embeds are still encoding or unavailable; Removed ES2020 optional chaining and nullish coalescing for universal QuickJS compatibility"
+      ],
+      "sha256": "c4b1ba87d8aec35c2c8567b11e79ff44b660d7587d0b1061f933c9afe2078387",
+      "sha256Sum": "c4b1ba87d8aec35c2c8567b11e79ff44b660d7587d0b1061f933c9afe2078387",
+      "sizeBytes": 52905,
+      "bundleBytes": 99814,
+      "downloadUrl": "public/repo/pelisplus/plugin.zip",
+      "zipUrl": "public/repo/pelisplus/plugin.zip",
+      "bundleUrl": "public/repo/pelisplus/bundle.js",
+      "manifestUrl": "public/repo/pelisplus/plugin.yaml",
+      "updateUrl": "public/repo/pelisplus/update.yaml",
+      "files": {
+        "zip": "public/repo/pelisplus/plugin.zip",
+        "bundle": "public/repo/pelisplus/bundle.js",
+        "manifest": "public/repo/pelisplus/plugin.yaml",
+        "update": "public/repo/pelisplus/update.yaml"
+      }
     },
     {
       "id": "sololatino",
@@ -46,10 +81,12 @@
       "name": "SoloLatino",
       "prettyName": "SoloLatino",
       "version": "v0.3.3",
-      "developer": "angel4833",
+      "versionCode": 303,
+      "apiVersion": "1",
       "description": "Proveedor de sololatino.net (peliculas, series, animes, doramas con cabeceras completas de navegador, antidetecion WebView/bot, sesion Laravel CSRF y respaldo Embed69/Xupalace)",
-      "iconUrl": "https://sololatino.net/favicon.ico",
+      "developer": "angel4833",
       "serviceUrl": "https://sololatino.net",
+      "iconUrl": "https://sololatino.net/favicon.ico",
       "handleUrls": [
         "https://sololatino.net/",
         "https://sololatino.net/peliculas",
@@ -63,19 +100,42 @@
         "https://sololatino.net/episodio/",
         "https://sololatino.net/buscar"
       ],
-      "path": "plugins/sololatino",
-      "downloadUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/plugin.zip",
-      "packageUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/plugin.zip",
-      "zipUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/plugin.zip",
-      "releaseZipUrl": "https://github.com/angel4833/Plugins-alfa/releases/latest/download/sololatino-plugin.zip",
-      "bundleUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/bundle.js",
-      "manifestUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/plugin.yaml",
-      "pluginYamlUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/plugin.yaml",
-      "updateUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/update.yaml",
-      "sha256": "2fcd908245c9a10c20cc763dd02f70d4292cf4b90405f62f53c3bf6d2b9e571e",
-      "sha256Sum": "2fcd908245c9a10c20cc763dd02f70d4292cf4b90405f62f53c3bf6d2b9e571e",
-      "sizeBytes": 65222,
-      "releaseNotes": "v0.3.3: soporte completo para VidHigh y FileSunny (/api/stream/tracking con cifrado AES-128-CBC), preservacion de playlists maestras HLS con pista de audio separada (#EXT-X-MEDIA TYPE=AUDIO), correccion del extractor de xupalace.org para ignorar anuncios VAST (go_to_playerVast / latgw.fun) y procesar siempre dataLink, y eliminacion de peticiones POST invalidas a /api/player (HTTP 405)."
+      "initialPageCounts": {
+        "initialHomePage": 0,
+        "initialSearchResultsPage": 0,
+        "initialCommentsPage": 0,
+        "initialVideoSuggestionsPage": 0,
+        "initialAuthorVideosPage": 0
+      },
+      "capabilities": [
+        "home",
+        "search",
+        "suggestions",
+        "metadata",
+        "seasons",
+        "episodes",
+        "embed69",
+        "vidhigh",
+        "streamHttpHeaders"
+      ],
+      "changelog": [
+        "v0.3.3: soporte completo para VidHigh y FileSunny (/api/stream/tracking con cifrado AES-128-CBC), preservacion de playlists maestras HLS con pista de audio separada (#EXT-X-MEDIA TYPE=AUDIO), correccion del extractor de xupalace.org para ignorar anuncios VAST (go_to_playerVast / latgw.fun) y procesar siempre dataLink, y eliminacion de peticiones POST invalidas a /api/player (HTTP 405)."
+      ],
+      "sha256": "610cd37f57635d9f4898e44c2ea4703be671ed583ddddad00f51591694771a5e",
+      "sha256Sum": "610cd37f57635d9f4898e44c2ea4703be671ed583ddddad00f51591694771a5e",
+      "sizeBytes": 65285,
+      "bundleBytes": 127555,
+      "downloadUrl": "public/repo/sololatino/plugin.zip",
+      "zipUrl": "public/repo/sololatino/plugin.zip",
+      "bundleUrl": "public/repo/sololatino/bundle.js",
+      "manifestUrl": "public/repo/sololatino/plugin.yaml",
+      "updateUrl": "public/repo/sololatino/update.yaml",
+      "files": {
+        "zip": "public/repo/sololatino/plugin.zip",
+        "bundle": "public/repo/sololatino/bundle.js",
+        "manifest": "public/repo/sololatino/plugin.yaml",
+        "update": "public/repo/sololatino/update.yaml"
+      }
     },
     {
       "id": "pimpbunny",
@@ -83,10 +143,12 @@
       "name": "PimpBunny",
       "prettyName": "PimpBunny",
       "version": "v0.3.2",
-      "developer": "angel4833",
+      "versionCode": 302,
+      "apiVersion": "1",
       "description": "Proveedor actualizado de pimpbunny.com (ordenamiento popular/latest/rating, categorias, modelos OnlyFans, canales/estudios, actores con avatar y headers verificados por stream) para Hedon Haven y KinoYomi",
-      "iconUrl": "https://pimpbunny.com/favicon.ico",
+      "developer": "angel4833",
       "serviceUrl": "https://pimpbunny.com",
+      "iconUrl": "https://pimpbunny.com/favicon.ico",
       "handleUrls": [
         "https://pimpbunny.com/",
         "https://pimpbunny.com/videos/",
@@ -95,19 +157,44 @@
         "https://pimpbunny.com/categories/",
         "https://pimpbunny.com/channels/"
       ],
-      "path": "plugins/pimpbunny",
-      "downloadUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pimpbunny/plugin.zip",
-      "packageUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pimpbunny/plugin.zip",
-      "zipUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pimpbunny/plugin.zip",
-      "releaseZipUrl": "https://github.com/angel4833/Plugins-alfa/releases/latest/download/pimpbunny-plugin.zip",
-      "bundleUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pimpbunny/bundle.js",
-      "manifestUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pimpbunny/plugin.yaml",
-      "pluginYamlUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pimpbunny/plugin.yaml",
-      "updateUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pimpbunny/update.yaml",
-      "sha256": "c62ef8cebde766e098d60df7c238bc8c8cc06714487cd3815052981c0877c22c",
-      "sha256Sum": "c62ef8cebde766e098d60df7c238bc8c8cc06714487cd3815052981c0877c22c",
-      "sizeBytes": 50363,
-      "releaseNotes": "Actualizacion v0.3.2: corta las peticiones 404 repetidas en canales/estudios y /videos/page/2/, evita sobrescribir el User-Agent nativo en thumbnailHttpHeaders para no romper las cookies de Bunny Shield en Coil, y detecta el desafio Establishing a secure connection para abortar reintentos redundantes."
+      "initialPageCounts": {
+        "initialHomePage": 0,
+        "initialSearchResultsPage": 0,
+        "initialCommentsPage": 0,
+        "initialVideoSuggestionsPage": 0,
+        "initialAuthorVideosPage": 0
+      },
+      "capabilities": [
+        "home",
+        "sortMode",
+        "search",
+        "suggestions",
+        "metadata",
+        "actors",
+        "models",
+        "channels",
+        "studios",
+        "genres",
+        "streamHttpHeaders"
+      ],
+      "changelog": [
+        "Actualizacion v0.3.2: corta las peticiones 404 repetidas en canales/estudios y /videos/page/2/, evita sobrescribir el User-Agent nativo en thumbnailHttpHeaders para no romper las cookies de Bunny Shield en Coil, y detecta el desafio Establishing a secure connection para abortar reintentos redundantes."
+      ],
+      "sha256": "a9480d3cafa14799d24873d48703870b2e3814f0b688ee72929de659cb77d5e7",
+      "sha256Sum": "a9480d3cafa14799d24873d48703870b2e3814f0b688ee72929de659cb77d5e7",
+      "sizeBytes": 50432,
+      "bundleBytes": 121329,
+      "downloadUrl": "public/repo/pimpbunny/plugin.zip",
+      "zipUrl": "public/repo/pimpbunny/plugin.zip",
+      "bundleUrl": "public/repo/pimpbunny/bundle.js",
+      "manifestUrl": "public/repo/pimpbunny/plugin.yaml",
+      "updateUrl": "public/repo/pimpbunny/update.yaml",
+      "files": {
+        "zip": "public/repo/pimpbunny/plugin.zip",
+        "bundle": "public/repo/pimpbunny/bundle.js",
+        "manifest": "public/repo/pimpbunny/plugin.yaml",
+        "update": "public/repo/pimpbunny/update.yaml"
+      }
     },
     {
       "id": "animelatinohd",
@@ -115,10 +202,12 @@
       "name": "AnimeLatinoHD",
       "prettyName": "AnimeLatinoHD",
       "version": "v0.7.0",
-      "developer": "angel4833",
+      "versionCode": 700,
+      "apiVersion": "1",
       "description": "Proveedor de animelatinohd.com enfocado en series de anime (Next.js App Router /directorio, /latinos, /calendario, /genero, temporadas y episodios completos para KinoYomi, audio Latino/Castellano/Sub y extraccion HLS/MP4)",
-      "iconUrl": "https://www.animelatinohd.com/favicon.ico",
+      "developer": "angel4833",
       "serviceUrl": "https://www.animelatinohd.com",
+      "iconUrl": "https://www.animelatinohd.com/favicon.ico",
       "handleUrls": [
         "https://www.animelatinohd.com/",
         "https://animelatinohd.com/",
@@ -132,19 +221,42 @@
         "https://animelatinohd.com/anime/",
         "https://animelatinohd.com/ver/"
       ],
-      "path": "plugins/animelatinohd",
-      "downloadUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/plugin.zip",
-      "packageUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/plugin.zip",
-      "zipUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/plugin.zip",
-      "releaseZipUrl": "https://github.com/angel4833/Plugins-alfa/releases/latest/download/animelatinohd-plugin.zip",
-      "bundleUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/bundle.js",
-      "manifestUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/plugin.yaml",
-      "pluginYamlUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/plugin.yaml",
-      "updateUrl": "https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/update.yaml",
-      "sha256": "85c8a64cf7a74d1a808fabe85180be7ae7116c3fb185ef75f9bab1ab6a8f7add",
-      "sha256Sum": "85c8a64cf7a74d1a808fabe85180be7ae7116c3fb185ef75f9bab1ab6a8f7add",
-      "sizeBytes": 82581,
-      "releaseNotes": "v0.7.0: resolucion simultanea de multiples idiomas (Latino, Castellano, Subtitulado) y hasta 2 servidores compatibles por idioma en el selector de video, correccion de orden en busquedas para priorizar Temporada 1, indexacion cronologica multi-temporada en series con secuelas e identificador exacto de temporada/episodio."
+      "initialPageCounts": {
+        "initialHomePage": 0,
+        "initialSearchResultsPage": 0,
+        "initialCommentsPage": 0,
+        "initialVideoSuggestionsPage": 0,
+        "initialAuthorVideosPage": 0
+      },
+      "capabilities": [
+        "home",
+        "search",
+        "suggestions",
+        "metadata",
+        "seasons",
+        "episodes",
+        "multiAudio",
+        "multiServer",
+        "streamHttpHeaders"
+      ],
+      "changelog": [
+        "v0.7.0: resolucion simultanea de multiples idiomas (Latino, Castellano, Subtitulado) y hasta 2 servidores compatibles por idioma en el selector de video, correccion de orden en busquedas para priorizar Temporada 1, indexacion cronologica multi-temporada en series con secuelas e identificador exacto de temporada/episodio."
+      ],
+      "sha256": "bc8e846cf42f7aa5beff5af981029428a91dca9fbe3bc742192c78f77b42c468",
+      "sha256Sum": "bc8e846cf42f7aa5beff5af981029428a91dca9fbe3bc742192c78f77b42c468",
+      "sizeBytes": 82647,
+      "bundleBytes": 163585,
+      "downloadUrl": "public/repo/animelatinohd/plugin.zip",
+      "zipUrl": "public/repo/animelatinohd/plugin.zip",
+      "bundleUrl": "public/repo/animelatinohd/bundle.js",
+      "manifestUrl": "public/repo/animelatinohd/plugin.yaml",
+      "updateUrl": "public/repo/animelatinohd/update.yaml",
+      "files": {
+        "zip": "public/repo/animelatinohd/plugin.zip",
+        "bundle": "public/repo/animelatinohd/bundle.js",
+        "manifest": "public/repo/animelatinohd/plugin.yaml",
+        "update": "public/repo/animelatinohd/update.yaml"
+      }
     }
   ]
 }

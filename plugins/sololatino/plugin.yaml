@@ -7,7 +7,7 @@ metadata:
   contactEmail: angel4833@example.com
   issueTrackerUrl: https://github.com/angel4833/Plugins-alfa/issues
   description: Proveedor de sololatino.net (peliculas, series, animes, doramas con cabeceras completas de navegador, antidetecion WebView/bot, sesion Laravel CSRF y respaldo Embed69/Xupalace)
-  updateUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/sololatino/update.yaml
+  updateUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/sololatino/update.yaml
 providerData:
   iconUrl: https://sololatino.net/favicon.ico
   serviceUrl: https://sololatino.net

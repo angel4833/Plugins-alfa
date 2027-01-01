@@ -115,6 +115,17 @@ app.post("/api/repo/configure", (req, res) => {
   }
 });
 
+// Serve Plugin-x compatible static repository layout under /repo and /public/repo
+const publicRepoDir = path.join(process.cwd(), "public", "repo");
+app.use("/repo", (_req, res, next) => {
+  applyRepoCorsHeaders(res);
+  next();
+}, express.static(publicRepoDir));
+app.use("/public/repo", (_req, res, next) => {
+  applyRepoCorsHeaders(res);
+  next();
+}, express.static(publicRepoDir));
+
 // Direct plugin repository index endpoints (compatible with GitHub Raw and live server connections)
 app.get(["/plugins.json", "/repo.json", "/index.json", "/api/repo/index.json"], (req, res) => {
   applyRepoCorsHeaders(res);
@@ -122,7 +133,9 @@ app.get(["/plugins.json", "/repo.json", "/index.json", "/api/repo/index.json"], 
   const config = readRepoConfig();
   const manifest = buildRepositoryManifest({
     config,
-    serverBaseUrl: sourceMode === "github" ? "" : getRequestOrigin(req),
+    ...(sourceMode === "relative"
+      ? { mode: "relative" as const, relativePrefix: "public/repo/" }
+      : { mode: "absolute" as const, serverBaseUrl: getRequestOrigin(req) }),
   });
   res.json(manifest);
 });
@@ -133,7 +146,9 @@ app.get(["/plugins.yaml", "/repo.yaml"], (req, res) => {
   const config = readRepoConfig();
   const manifest = buildRepositoryManifest({
     config,
-    serverBaseUrl: sourceMode === "github" ? "" : getRequestOrigin(req),
+    ...(sourceMode === "relative"
+      ? { mode: "relative" as const, relativePrefix: "public/repo/" }
+      : { mode: "absolute" as const, serverBaseUrl: getRequestOrigin(req) }),
   });
   res.setHeader("Content-Type", "text/yaml; charset=utf-8");
   res.send(yaml.dump(manifest, { lineWidth: -1, noRefs: true }));

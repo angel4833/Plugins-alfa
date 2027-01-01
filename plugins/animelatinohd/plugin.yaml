@@ -7,7 +7,7 @@ metadata:
   contactEmail: angel4833@example.com
   issueTrackerUrl: https://github.com/angel4833/Plugins-alfa/issues
   description: Proveedor de animelatinohd.com enfocado en series de anime (Next.js App Router /directorio, /latinos, /calendario, /genero, temporadas y episodios completos para KinoYomi, audio Latino/Castellano/Sub y extraccion HLS/MP4)
-  updateUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/animelatinohd/update.yaml
+  updateUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/animelatinohd/update.yaml
 providerData:
   iconUrl: https://www.animelatinohd.com/favicon.ico
   serviceUrl: https://www.animelatinohd.com

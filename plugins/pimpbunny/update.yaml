@@ -1,13 +1,5 @@
-apiVersion: 1
 version: v0.3.2
-downloadUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pimpbunny/plugin.zip
-packageUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pimpbunny/plugin.zip
-releaseUrl: https://github.com/angel4833/Plugins-alfa/releases/latest/download/pimpbunny-plugin.zip
-sha256Sum: c62ef8cebde766e098d60df7c238bc8c8cc06714487cd3815052981c0877c22c
-metadata:
-  version: v0.3.2
-  releaseNotes: 'Actualizacion v0.3.2: corta las peticiones 404 repetidas en canales/estudios y /videos/page/2/, evita sobrescribir el User-Agent nativo en thumbnailHttpHeaders para no romper las cookies de Bunny Shield en Coil, y detecta el desafio Establishing a secure connection para abortar reintentos redundantes.'
-  packageUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pimpbunny/plugin.zip
-  downloadUrl: https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/plugins/pimpbunny/plugin.zip
-  releasePackageUrl: https://github.com/angel4833/Plugins-alfa/releases/latest/download/pimpbunny-plugin.zip
-  sha256Sum: c62ef8cebde766e098d60df7c238bc8c8cc06714487cd3815052981c0877c22c
+downloadUrl: pimpbunny/plugin.zip
+sha256Sum: a9480d3cafa14799d24873d48703870b2e3814f0b688ee72929de659cb77d5e7
+changelog:
+  - 'Actualizacion v0.3.2: corta las peticiones 404 repetidas en canales/estudios y /videos/page/2/, evita sobrescribir el User-Agent nativo en thumbnailHttpHeaders para no romper las cookies de Bunny Shield en Coil, y detecta el desafio Establishing a secure connection para abortar reintentos redundantes.'
