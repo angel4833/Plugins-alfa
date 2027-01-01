@@ -1,0 +1,6 @@
+{
+  "name": "Pelisplus Hedon Haven Plugin",
+  "description": "Plugin y banco de pruebas para Pelisplus (pelisplus.la) compatible con el contrato QuickJS de Hedon Haven, incluyendo resolver multiservidor y empaquetador plugin.zip.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

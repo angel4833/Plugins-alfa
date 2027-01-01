@@ -1,0 +1,10 @@
+# Must be strictly major.minor.patch!
+version: v0.3.0
+downloadUrl: "https://github.com/angel4833/pelisplus-plugin/releases/latest/download/plugin.zip"
+sha256Sum: "b1ffd3110f0ef75d336ef28527d0522f6050f417ba476666c62a808234fab8ec"
+changelog:
+  - Preserved multi-audio #EXT-X-MEDIA tracks (Latino, Ingles, Portugues, etc.) from Vimeos master.m3u8
+  - Resolved all distinct language buckets instead of stopping after the first working embed
+  - Added pure-QuickJS extractors for VOE, VidHide, StreamWish, Filemoon, LuluStream, DoodStream, OK.ru, Embed69, and Xupalace
+  - Added IMDb rescue fallback when Vimeos embeds are still encoding or unavailable
+  - Removed ES2020 optional chaining and nullish coalescing for universal QuickJS compatibility

@@ -1,0 +1,6 @@
+apiVersion: 1.0
+metadata:
+  version: v0.3.2
+  releaseNotes: "Actualizacion v0.3.2: corta las peticiones 404 repetidas en canales/estudios y /videos/page/2/, evita sobrescribir el User-Agent nativo en thumbnailHttpHeaders para no romper las cookies de Bunny Shield en Coil, y detecta el desafio Establishing a secure connection para abortar reintentos redundantes."
+  packageUrl: "https://github.com/angel4833/pimpbunny-plugin/releases/latest/download/plugin.zip"
+  sha256Sum: "8f5a7406f43a9269957190ffd9bf694b7dbba2515f4b847978dbb3244a353691"

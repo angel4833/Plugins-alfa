@@ -1,0 +1,6 @@
+apiVersion: 1.0
+metadata:
+  version: v0.3.3
+  releaseNotes: "v0.3.3: soporte completo para VidHigh y FileSunny (/api/stream/tracking con cifrado AES-128-CBC), preservacion de playlists maestras HLS con pista de audio separada (#EXT-X-MEDIA TYPE=AUDIO), correccion del extractor de xupalace.org para ignorar anuncios VAST (go_to_playerVast / latgw.fun) y procesar siempre dataLink, y eliminacion de peticiones POST invalidas a /api/player (HTTP 405)."
+  packageUrl: "https://github.com/angel4833/sololatino-plugin/releases/latest/download/plugin.zip"
+  sha256Sum: "0c6501c63eff7d062dfe1637c842ca03d14836503b4d85516e6a3954d430e290"
