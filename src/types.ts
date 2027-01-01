@@ -116,3 +116,50 @@ export interface BundleInfo {
   resolverBase: string;
   suggestedResolverUrl?: string;
 }
+
+export interface RepoConfig {
+  githubRepo: string;
+  branch: string;
+  name: string;
+  description: string;
+  author: string;
+}
+
+export interface RepoPluginEntry {
+  id: PluginId;
+  codeName: string;
+  name: string;
+  prettyName: string;
+  version: string;
+  developer: string;
+  description: string;
+  iconUrl: string;
+  serviceUrl: string;
+  handleUrls: string[];
+  path: string;
+  downloadUrl: string;
+  packageUrl: string;
+  zipUrl: string;
+  releaseZipUrl: string;
+  bundleUrl: string;
+  manifestUrl: string;
+  pluginYamlUrl: string;
+  updateUrl: string;
+  sha256: string;
+  sha256Sum: string;
+  sizeBytes: number;
+  releaseNotes: string;
+}
+
+export interface RepositoryManifest {
+  schemaVersion: number;
+  name: string;
+  description: string;
+  author: string;
+  repository: string;
+  githubRepo: string;
+  branch: string;
+  updatedAt: string;
+  plugins: RepoPluginEntry[];
+}
+

@@ -17,6 +17,8 @@ import type {
   BundleInfo,
   InvocationResult,
   PluginId,
+  RepoConfig,
+  RepositoryManifest,
   UniversalVideoMetadata,
   UniversalVideoPreview,
 } from "./types";
@@ -78,6 +80,14 @@ export default function App() {
   const [testerLoading, setTesterLoading] = useState<boolean>(false);
   const [copiedKey, setCopiedKey] = useState<string>("");
 
+  // Repository config & manifests state
+  const [repoInput, setRepoInput] = useState<string>("angel4833/kinoyomi-plugins");
+  const [branchInput, setBranchInput] = useState<string>("main");
+  const [githubManifest, setGithubManifest] = useState<RepositoryManifest | null>(null);
+  const [localManifest, setLocalManifest] = useState<RepositoryManifest | null>(null);
+  const [repoSaving, setRepoSaving] = useState<boolean>(false);
+  const [repoMessage, setRepoMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
+
   const invokePlugin = useCallback(
     async <T,>(
       method: string,
@@ -123,6 +133,26 @@ export default function App() {
     },
     [activePlugin]
   );
+
+  const loadRepoConfig = useCallback(async () => {
+    try {
+      const res = await fetch("/api/repo/config");
+      if (!res.ok) return;
+      const data = (await res.json()) as {
+        config: RepoConfig;
+        githubManifest: RepositoryManifest;
+        localManifest: RepositoryManifest;
+      };
+      if (data.config) {
+        setRepoInput(data.config.githubRepo);
+        setBranchInput(data.config.branch);
+      }
+      setGithubManifest(data.githubManifest || null);
+      setLocalManifest(data.localManifest || null);
+    } catch {
+      // ignore initial repo fetch failure
+    }
+  }, []);
 
   const loadCatalog = useCallback(
     async (
@@ -175,6 +205,10 @@ export default function App() {
     loadBundleInfo(undefined, activePlugin);
     loadCatalog(0, "", "all", activePlugin);
   }, [activePlugin, loadBundleInfo, loadCatalog]);
+
+  useEffect(() => {
+    loadRepoConfig();
+  }, [loadRepoConfig]);
 
   const handleSwitchPlugin = (nextPlugin: PluginId) => {
     if (nextPlugin === activePlugin) return;
@@ -283,6 +317,43 @@ export default function App() {
     navigator.clipboard.writeText(value);
     setCopiedKey(key);
     setTimeout(() => setCopiedKey(""), 1600);
+  };
+
+  const handleConfigureRepo = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setRepoSaving(true);
+    setRepoMessage(null);
+    try {
+      const res = await fetch("/api/repo/configure", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          githubRepo: repoInput.trim(),
+          branch: branchInput.trim() || "main",
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        config?: RepoConfig;
+      };
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      await loadRepoConfig();
+      await loadBundleInfo(useResolver ? customResolverUrl.trim() : "none");
+      setRepoMessage({
+        type: "ok",
+        text: `Manifiestos y plugin.zip actualizados para ${data.config?.githubRepo || repoInput}@${data.config?.branch || branchInput}.`,
+      });
+    } catch (err) {
+      setRepoMessage({
+        type: "err",
+        text: err instanceof Error ? err.message : "No se pudo actualizar el repositorio",
+      });
+    } finally {
+      setRepoSaving(false);
+    }
   };
 
   const zipDownloadHref = `/api/plugin/zip?plugin=${encodeURIComponent(
@@ -1281,8 +1352,186 @@ export default function App() {
         {activeTab === "bundle" && (
           <div className="space-y-6">
             <div className="rounded-lg border border-slate-200 bg-white p-5">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h2 className="text-base font-semibold text-slate-900">
+                    Repositorio GitHub para KinoYomi / Hedon Haven
+                  </h2>
+                  <p className="mt-1 text-xs text-slate-600">
+                    Conecta tu repositorio de GitHub para regenerar <span className="font-mono">plugins.json</span>,{" "}
+                    <span className="font-mono">repo.json</span>, <span className="font-mono">index.json</span>,{" "}
+                    <span className="font-mono">plugins.yaml</span> y los archivos{" "}
+                    <span className="font-mono">plugin.yaml</span> / <span className="font-mono">update.yaml</span>{" "}
+                    de los 4 plugins. Al hacer push, GitHub Actions también los compila y publica automáticamente.
+                  </p>
+                </div>
+              </div>
+
+              <form onSubmit={handleConfigureRepo} className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-12 sm:items-end">
+                <div className="sm:col-span-6">
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Repositorio GitHub (usuario/repositorio o URL)
+                  </label>
+                  <input
+                    type="text"
+                    value={repoInput}
+                    onChange={(e) => setRepoInput(e.target.value)}
+                    placeholder="angel4833/kinoyomi-plugins"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 focus:border-indigo-600 focus:outline-none"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-semibold text-slate-700">Rama</label>
+                  <input
+                    type="text"
+                    value={branchInput}
+                    onChange={(e) => setBranchInput(e.target.value)}
+                    placeholder="main"
+                    className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-slate-900 focus:border-indigo-600 focus:outline-none"
+                  />
+                </div>
+                <div className="sm:col-span-4">
+                  <button
+                    type="submit"
+                    disabled={repoSaving}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50 cursor-pointer"
+                  >
+                    <RefreshCw className={`h-3.5 w-3.5 ${repoSaving ? "animate-spin" : ""}`} />
+                    {repoSaving ? "Actualizando..." : "Aplicar al repositorio y recompilar"}
+                  </button>
+                </div>
+              </form>
+
+              {repoMessage && (
+                <div
+                  className={`mt-3 rounded-md border px-3 py-2 text-xs ${
+                    repoMessage.type === "ok"
+                      ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                      : "border-red-200 bg-red-50 text-red-800"
+                  }`}
+                >
+                  {repoMessage.text}
+                </div>
+              )}
+
+              {githubManifest && (
+                <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
+                  <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+                    {[
+                      {
+                        key: "gh-json",
+                        label: "Índice JSON en GitHub Raw (para conectar tu app)",
+                        url: `https://raw.githubusercontent.com/${githubManifest.githubRepo}/${githubManifest.branch}/plugins.json`,
+                      },
+                      {
+                        key: "gh-repo-json",
+                        label: "Alternativo repo.json en GitHub Raw",
+                        url: `https://raw.githubusercontent.com/${githubManifest.githubRepo}/${githubManifest.branch}/repo.json`,
+                      },
+                    ].map((entry) => (
+                      <div key={entry.key} className="rounded-md border border-slate-200 bg-slate-50 p-3">
+                        <div className="text-[11px] font-semibold text-slate-600">{entry.label}</div>
+                        <div className="mt-1.5 flex items-center justify-between gap-2">
+                          <code className="truncate font-mono text-[11px] text-slate-900">{entry.url}</code>
+                          <button
+                            type="button"
+                            onClick={() => handleCopy(entry.key, entry.url)}
+                            className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 shrink-0 cursor-pointer"
+                          >
+                            <Copy className="h-3 w-3" />
+                            {copiedKey === entry.key ? "Copiado" : "Copiar"}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {localManifest && (
+                    <div className="rounded-md border border-slate-200 bg-slate-50 p-3">
+                      <div className="text-[11px] font-semibold text-slate-600">
+                        Índice directo desde este servidor (pruebas locales / en vivo)
+                      </div>
+                      <div className="mt-1.5 flex items-center justify-between gap-2">
+                        <code className="truncate font-mono text-[11px] text-slate-900">
+                          {typeof window !== "undefined" ? `${window.location.origin}/plugins.json` : "/plugins.json"}
+                        </code>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopy(
+                              "local-json",
+                              typeof window !== "undefined" ? `${window.location.origin}/plugins.json` : "/plugins.json"
+                            )
+                          }
+                          className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 shrink-0 cursor-pointer"
+                        >
+                          <Copy className="h-3 w-3" />
+                          {copiedKey === "local-json" ? "Copiado" : "Copiar"}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="overflow-x-auto rounded-md border border-slate-200">
+                    <table className="w-full text-left text-xs">
+                      <thead className="bg-slate-50 text-slate-600">
+                        <tr>
+                          <th className="px-3 py-2 font-medium">Plugin</th>
+                          <th className="px-3 py-2 font-medium">Versión</th>
+                          <th className="px-3 py-2 font-medium">SHA-256</th>
+                          <th className="px-3 py-2 text-right font-medium">Acciones</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {githubManifest.plugins.map((p) => (
+                          <tr key={p.id} className="hover:bg-slate-50">
+                            <td className="px-3 py-2">
+                              <div className="font-semibold text-slate-900">{p.prettyName}</div>
+                              <div className="font-mono text-[11px] text-slate-500">{p.codeName}</div>
+                            </td>
+                            <td className="px-3 py-2 font-mono text-slate-700">{p.version}</td>
+                            <td className="px-3 py-2 font-mono text-[11px] text-slate-500">
+                              {p.sha256 ? `${p.sha256.slice(0, 14)}…` : "N/D"}
+                            </td>
+                            <td className="px-3 py-2 text-right">
+                              <div className="inline-flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopy(`zip-${p.id}`, p.downloadUrl)}
+                                  className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+                                >
+                                  <Copy className="h-3 w-3" />
+                                  {copiedKey === `zip-${p.id}` ? "Copiado" : "URL zip"}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopy(`upd-${p.id}`, p.updateUrl)}
+                                  className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100 cursor-pointer"
+                                >
+                                  <Copy className="h-3 w-3" />
+                                  {copiedKey === `upd-${p.id}` ? "Copiado" : "update.yaml"}
+                                </button>
+                                <a
+                                  href={`/plugins/${p.id}/plugin.zip`}
+                                  className="inline-flex items-center gap-1 rounded bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-slate-800"
+                                >
+                                  <Download className="h-3 w-3" />
+                                  ZIP
+                                </a>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="rounded-lg border border-slate-200 bg-white p-5">
               <h2 className="text-base font-semibold text-slate-900">
-                Configuración de exportación (plugin.zip)
+                Configuración de exportación ({activePlugin}/plugin.zip)
               </h2>
               <p className="mt-1 text-xs text-slate-600">
                 El archivo <span className="font-mono">plugin.zip</span> incluye{" "}

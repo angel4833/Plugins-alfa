@@ -1,13 +1,34 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
 import { getBundleInfo, getPluginPaths, type PluginId } from "../runtime/pluginHost.js";
+import {
+  readRepoConfig,
+  syncPluginYamlFiles,
+  writeRepositoryIndexFiles,
+  type RepoConfig,
+} from "../runtime/repoManifest.js";
 import { buildZipBuffer } from "../runtime/zipBuilder.js";
 
-function buildOne(pluginId: PluginId, resolverBase: string) {
-  const paths = getPluginPaths(pluginId);
-  const info = getBundleInfo(resolverBase, pluginId);
+function parseCliArgs(): Partial<RepoConfig> {
+  const out: Partial<RepoConfig> = {};
+  for (const arg of process.argv.slice(2)) {
+    if (arg.startsWith("--repo=")) {
+      out.githubRepo = arg.slice("--repo=".length).trim();
+    } else if (arg.startsWith("--branch=")) {
+      out.branch = arg.slice("--branch=".length).trim();
+    }
+  }
+  return out;
+}
 
+export function buildOnePlugin(pluginId: PluginId, resolverBase: string, config: RepoConfig): string {
+  const paths = getPluginPaths(pluginId);
+
+  // First sync plugin.yaml metadata URLs before packing into plugin.zip
+  syncPluginYamlFiles(pluginId, "", config);
+
+  const info = getBundleInfo(resolverBase, pluginId);
   fs.writeFileSync(paths.bundleOutPath, info.bundleCode, "utf8");
   console.log(`[${pluginId}] Wrote bundle.js (${Buffer.byteLength(info.bundleCode, "utf8")} bytes)`);
 
@@ -33,20 +54,33 @@ function buildOne(pluginId: PluginId, resolverBase: string) {
   console.log(`[${pluginId}] Wrote ${path.basename(paths.zipOutPath)} (${zipBuffer.length} bytes)`);
   console.log(`[${pluginId}] SHA256: ${sha256}`);
 
-  if (fs.existsSync(paths.updateYamlPath)) {
-    let updateYamlContent = fs.readFileSync(paths.updateYamlPath, "utf8");
-    updateYamlContent = updateYamlContent.replace(/sha256Sum:\s*"[^"]*"/, `sha256Sum: "${sha256}"`);
-    fs.writeFileSync(paths.updateYamlPath, updateYamlContent, "utf8");
-    console.log(`[${pluginId}] Updated sha256Sum in update.yaml`);
-  }
+  // Update update.yaml with final plugin.zip sha256Sum and repo URLs
+  syncPluginYamlFiles(pluginId, sha256, config);
+  console.log(`[${pluginId}] Synced plugin.yaml & update.yaml for ${config.githubRepo}@${config.branch}`);
+  return sha256;
 }
 
-function buildAll() {
+export function buildAllPlugins(overrides?: Partial<RepoConfig>) {
+  const config = readRepoConfig(overrides);
   const resolverBase = process.env.PELISPLUS_RESOLVER_BASE || process.env.APP_URL || "";
-  buildOne("pelisplus", resolverBase);
-  buildOne("sololatino", resolverBase);
-  buildOne("pimpbunny", resolverBase);
-  buildOne("animelatinohd", resolverBase);
+
+  buildOnePlugin("pelisplus", resolverBase, config);
+  buildOnePlugin("sololatino", resolverBase, config);
+  buildOnePlugin("pimpbunny", resolverBase, config);
+  buildOnePlugin("animelatinohd", resolverBase, config);
+
+  const manifest = writeRepositoryIndexFiles(config);
+  console.log(
+    `[repo] Generated plugins.json, repo.json, index.json, plugins.yaml, and README.md (${manifest.plugins.length} plugins for ${config.githubRepo}@${config.branch})`
+  );
+  return manifest;
 }
 
-buildAll();
+// Execute immediately when run directly via tsx scripts/build.ts
+const invokedDirectly =
+  typeof process.argv[1] === "string" &&
+  path.resolve(process.argv[1]).endsWith(path.join("scripts", "build.ts"));
+
+if (invokedDirectly) {
+  buildAllPlugins(parseCliArgs());
+}

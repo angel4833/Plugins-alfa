@@ -9,7 +9,7 @@
     "build": "vite build",
     "build:plugin": "tsx scripts/build.ts",
     "preview": "vite preview",
-    "clean": "rm -rf dist bundle.js plugin.zip",
+    "clean": "rm -rf dist",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

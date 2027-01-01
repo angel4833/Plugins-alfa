@@ -1,28 +1,28 @@
-apiVersion: 1.0
+apiVersion: 1
 metadata:
-  codeName: "com.angel4833.animelatinohd"
-  prettyName: "AnimeLatinoHD"
+  codeName: com.angel4833.animelatinohd
+  prettyName: AnimeLatinoHD
   version: v0.7.0
-  developer: "angel4833"
-  contactEmail: "angel4833@example.com"
-  issueTrackerUrl: "https://github.com/angel4833/animelatinohd-plugin/issues"
-  description: "Proveedor de animelatinohd.com enfocado en series de anime (Next.js App Router /directorio, /latinos, /calendario, /genero, temporadas y episodios completos para KinoYomi, audio Latino/Castellano/Sub y extraccion HLS/MP4)"
-  updateUrl: "https://github.com/angel4833/animelatinohd-plugin/releases/latest/download/update.yaml"
+  developer: angel4833
+  contactEmail: angel4833@example.com
+  issueTrackerUrl: https://github.com/angel4833/kinoyomi-plugins/issues
+  description: Proveedor de animelatinohd.com enfocado en series de anime (Next.js App Router /directorio, /latinos, /calendario, /genero, temporadas y episodios completos para KinoYomi, audio Latino/Castellano/Sub y extraccion HLS/MP4)
+  updateUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/animelatinohd/update.yaml
 providerData:
-  iconUrl: "https://www.animelatinohd.com/favicon.ico"
-  serviceUrl: "https://www.animelatinohd.com"
+  iconUrl: https://www.animelatinohd.com/favicon.ico
+  serviceUrl: https://www.animelatinohd.com
   handleUrls:
-    - "https://www.animelatinohd.com/"
-    - "https://animelatinohd.com/"
-    - "https://www.animelatinohd.com/directorio"
-    - "https://www.animelatinohd.com/latinos"
-    - "https://www.animelatinohd.com/castellanos"
-    - "https://www.animelatinohd.com/calendario"
-    - "https://www.animelatinohd.com/genero/"
-    - "https://www.animelatinohd.com/anime/"
-    - "https://www.animelatinohd.com/ver/"
-    - "https://animelatinohd.com/anime/"
-    - "https://animelatinohd.com/ver/"
+    - https://www.animelatinohd.com/
+    - https://animelatinohd.com/
+    - https://www.animelatinohd.com/directorio
+    - https://www.animelatinohd.com/latinos
+    - https://www.animelatinohd.com/castellanos
+    - https://www.animelatinohd.com/calendario
+    - https://www.animelatinohd.com/genero/
+    - https://www.animelatinohd.com/anime/
+    - https://www.animelatinohd.com/ver/
+    - https://animelatinohd.com/anime/
+    - https://animelatinohd.com/ver/
 initialPageCounts:
   initialHomePage: 0
   initialSearchResultsPage: 0

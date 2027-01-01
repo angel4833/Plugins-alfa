@@ -1,6 +1,13 @@
-apiVersion: 1.0
+apiVersion: 1
+version: v0.7.0
+downloadUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/animelatinohd/plugin.zip
+packageUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/animelatinohd/plugin.zip
+releaseUrl: https://github.com/angel4833/kinoyomi-plugins/releases/latest/download/animelatinohd-plugin.zip
+sha256Sum: a3eb4f9604b2f9208a9dc709c0ed3b05102d470b35bec5d26574f49dfa39f67b
 metadata:
   version: v0.7.0
-  releaseNotes: "v0.7.0: resolucion simultanea de multiples idiomas (Latino, Castellano, Subtitulado) y hasta 2 servidores compatibles por idioma en el selector de video, correccion de orden en busquedas para priorizar Temporada 1, indexacion cronologica multi-temporada en series con secuelas e identificador exacto de temporada/episodio."
-  packageUrl: "https://github.com/angel4833/animelatinohd-plugin/releases/latest/download/plugin.zip"
-  sha256Sum: "4a6defc4ab73764fd155bb7b83151e417bacc7ea47db335c4b7a5db750d3b787"
+  releaseNotes: 'v0.7.0: resolucion simultanea de multiples idiomas (Latino, Castellano, Subtitulado) y hasta 2 servidores compatibles por idioma en el selector de video, correccion de orden en busquedas para priorizar Temporada 1, indexacion cronologica multi-temporada en series con secuelas e identificador exacto de temporada/episodio.'
+  packageUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/animelatinohd/plugin.zip
+  downloadUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/animelatinohd/plugin.zip
+  releasePackageUrl: https://github.com/angel4833/kinoyomi-plugins/releases/latest/download/animelatinohd-plugin.zip
+  sha256Sum: a3eb4f9604b2f9208a9dc709c0ed3b05102d470b35bec5d26574f49dfa39f67b

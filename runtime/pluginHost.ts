@@ -138,14 +138,15 @@ export function getPluginPaths(pluginId: PluginId = "pelisplus"): PluginPaths {
     };
   }
 
+  const pelisDir = path.join(rootDir, "plugins", "pelisplus");
   return {
     id: "pelisplus",
-    srcDir: path.join(rootDir, "plugin-src"),
+    srcDir: path.join(pelisDir, "plugin-src"),
     sourcePrefix: "./plugin-src",
-    pluginYamlPath: path.join(rootDir, "plugin.yaml"),
-    updateYamlPath: path.join(rootDir, "update.yaml"),
-    bundleOutPath: path.join(rootDir, "bundle.js"),
-    zipOutPath: path.join(rootDir, "plugin.zip"),
+    pluginYamlPath: path.join(pelisDir, "plugin.yaml"),
+    updateYamlPath: path.join(pelisDir, "update.yaml"),
+    bundleOutPath: path.join(pelisDir, "bundle.js"),
+    zipOutPath: path.join(pelisDir, "plugin.zip"),
     zipFilename: "pelisplus-plugin.zip",
     resolverVarName: "PELISPLUS_RESOLVER_BASE",
   };
@@ -156,8 +157,12 @@ export function listPlugins(): Array<{
   codeName: string;
   prettyName: string;
   version: string;
+  developer: string;
+  iconUrl: string;
   serviceUrl: string;
   description: string;
+  updateUrl: string;
+  handleUrls: string[];
 }> {
   const ids: PluginId[] = ["pelisplus", "sololatino", "pimpbunny", "animelatinohd"];
   return ids
@@ -173,8 +178,14 @@ export function listPlugins(): Array<{
         codeName: String(meta.codeName || id),
         prettyName: String(meta.prettyName || id),
         version: String(meta.version || "v0.1.0"),
+        developer: String(meta.developer || "angel4833"),
+        iconUrl: String(provider.iconUrl || ""),
         serviceUrl: String(provider.serviceUrl || ""),
         description: String(meta.description || ""),
+        updateUrl: String(meta.updateUrl || ""),
+        handleUrls: Array.isArray(provider.handleUrls)
+          ? provider.handleUrls.map((u) => String(u))
+          : [],
       };
     })
     .filter((item): item is NonNullable<typeof item> => item !== null);

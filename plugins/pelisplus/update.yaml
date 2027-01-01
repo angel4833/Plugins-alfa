@@ -1,0 +1,13 @@
+apiVersion: 1
+version: v0.3.0
+downloadUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/pelisplus/plugin.zip
+packageUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/pelisplus/plugin.zip
+releaseUrl: https://github.com/angel4833/kinoyomi-plugins/releases/latest/download/pelisplus-plugin.zip
+sha256Sum: b6d402680b3059df56f85271be6b6c688fd2df03b2e970eae4f2b4569c6bc2b1
+metadata:
+  version: v0.3.0
+  releaseNotes: Preserved multi-audio; Resolved all distinct language buckets instead of stopping after the first working embed; Added pure-QuickJS extractors for VOE, VidHide, StreamWish, Filemoon, LuluStream, DoodStream, OK.ru, Embed69, and Xupalace; Added IMDb rescue fallback when Vimeos embeds are still encoding or unavailable; Removed ES2020 optional chaining and nullish coalescing for universal QuickJS compatibility
+  packageUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/pelisplus/plugin.zip
+  downloadUrl: https://raw.githubusercontent.com/angel4833/kinoyomi-plugins/main/plugins/pelisplus/plugin.zip
+  releasePackageUrl: https://github.com/angel4833/kinoyomi-plugins/releases/latest/download/pelisplus-plugin.zip
+  sha256Sum: b6d402680b3059df56f85271be6b6c688fd2df03b2e970eae4f2b4569c6bc2b1

@@ -1,0 +1,76 @@
+name: Build & Publish KinoYomi Plugins
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - "plugins/**/plugin-src/**"
+      - "plugins/**/plugin.yaml"
+      - "scripts/**"
+      - "runtime/**"
+      - "repo.config.json"
+      - ".github/workflows/build-plugins.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build plugins and repository manifests
+        env:
+          GITHUB_REPO: ${{ github.repository }}
+          GITHUB_BRANCH: ${{ github.ref_name }}
+        run: npm run build:plugin
+
+      - name: Commit updated bundles, zips, and repo indexes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plugins/ plugins.json repo.json index.json plugins.yaml README.md repo.config.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: rebuild plugins & update repository index [skip ci]"
+            git push
+          else
+            echo "No plugin or manifest changes to commit."
+          fi
+
+      - name: Prepare GitHub Release assets
+        run: |
+          mkdir -p release-assets
+          for id in pelisplus sololatino pimpbunny animelatinohd; do
+            cp "plugins/${id}/plugin.zip" "release-assets/${id}-plugin.zip"
+            cp "plugins/${id}/update.yaml" "release-assets/${id}-update.yaml"
+            cp "plugins/${id}/plugin.yaml" "release-assets/${id}-plugin.yaml"
+            cp "plugins/${id}/bundle.js" "release-assets/${id}-bundle.js"
+          done
+          cp plugins.json repo.json index.json plugins.yaml release-assets/
+
+      - name: Publish latest GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: "Plugins Latest"
+          body: "Paquetes compilados e índice actualizado automáticamente para KinoYomi / Hedon Haven."
+          files: release-assets/*
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
