@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "KinoYomi Plugins Repository",
   "description": "Repositorio multi-plugin compatible con KinoYomi y Hedon Haven (Pelisplus, SoloLatino, PimpBunny, AnimeLatinoHD).",
-  "generatedAt": "2027-01-01T22:05:52.505Z",
+  "generatedAt": "2027-01-01T22:11:32.068Z",
   "repository": {
     "github": null,
     "branch": "main",
@@ -59,10 +59,10 @@
       "changelog": [
         "Preserved multi-audio; Resolved all distinct language buckets instead of stopping after the first working embed; Added pure-QuickJS extractors for VOE, VidHide, StreamWish, Filemoon, LuluStream, DoodStream, OK.ru, Embed69, and Xupalace; Added IMDb rescue fallback when Vimeos embeds are still encoding or unavailable; Removed ES2020 optional chaining and nullish coalescing for universal QuickJS compatibility"
       ],
-      "sha256": "c4b1ba87d8aec35c2c8567b11e79ff44b660d7587d0b1061f933c9afe2078387",
-      "sha256Sum": "c4b1ba87d8aec35c2c8567b11e79ff44b660d7587d0b1061f933c9afe2078387",
-      "sizeBytes": 52905,
-      "bundleBytes": 99814,
+      "sha256": "70dffb09742a597748fc4859a5817e1937493581df4d40283b2a8267efdc952b",
+      "sha256Sum": "70dffb09742a597748fc4859a5817e1937493581df4d40283b2a8267efdc952b",
+      "sizeBytes": 52847,
+      "bundleBytes": 99711,
       "downloadUrl": "public/repo/pelisplus/plugin.zip",
       "zipUrl": "public/repo/pelisplus/plugin.zip",
       "bundleUrl": "public/repo/pelisplus/bundle.js",
@@ -121,10 +121,10 @@
       "changelog": [
         "v0.3.3: soporte completo para VidHigh y FileSunny (/api/stream/tracking con cifrado AES-128-CBC), preservacion de playlists maestras HLS con pista de audio separada (#EXT-X-MEDIA TYPE=AUDIO), correccion del extractor de xupalace.org para ignorar anuncios VAST (go_to_playerVast / latgw.fun) y procesar siempre dataLink, y eliminacion de peticiones POST invalidas a /api/player (HTTP 405)."
       ],
-      "sha256": "610cd37f57635d9f4898e44c2ea4703be671ed583ddddad00f51591694771a5e",
-      "sha256Sum": "610cd37f57635d9f4898e44c2ea4703be671ed583ddddad00f51591694771a5e",
-      "sizeBytes": 65285,
-      "bundleBytes": 127555,
+      "sha256": "3877deb2026939e412b8bb9673d5854c06031be07b90318a90cf2491a2e23fd6",
+      "sha256Sum": "3877deb2026939e412b8bb9673d5854c06031be07b90318a90cf2491a2e23fd6",
+      "sizeBytes": 65227,
+      "bundleBytes": 127451,
       "downloadUrl": "public/repo/sololatino/plugin.zip",
       "zipUrl": "public/repo/sololatino/plugin.zip",
       "bundleUrl": "public/repo/sololatino/bundle.js",
@@ -180,10 +180,10 @@
       "changelog": [
         "Actualizacion v0.3.2: corta las peticiones 404 repetidas en canales/estudios y /videos/page/2/, evita sobrescribir el User-Agent nativo en thumbnailHttpHeaders para no romper las cookies de Bunny Shield en Coil, y detecta el desafio Establishing a secure connection para abortar reintentos redundantes."
       ],
-      "sha256": "a9480d3cafa14799d24873d48703870b2e3814f0b688ee72929de659cb77d5e7",
-      "sha256Sum": "a9480d3cafa14799d24873d48703870b2e3814f0b688ee72929de659cb77d5e7",
-      "sizeBytes": 50432,
-      "bundleBytes": 121329,
+      "sha256": "062f13f33beee6937a21174f16c7cfad9743c0f7e2c09a74c94d1838da62cd16",
+      "sha256Sum": "062f13f33beee6937a21174f16c7cfad9743c0f7e2c09a74c94d1838da62cd16",
+      "sizeBytes": 50368,
+      "bundleBytes": 121226,
       "downloadUrl": "public/repo/pimpbunny/plugin.zip",
       "zipUrl": "public/repo/pimpbunny/plugin.zip",
       "bundleUrl": "public/repo/pimpbunny/bundle.js",
@@ -242,10 +242,10 @@
       "changelog": [
         "v0.7.0: resolucion simultanea de multiples idiomas (Latino, Castellano, Subtitulado) y hasta 2 servidores compatibles por idioma en el selector de video, correccion de orden en busquedas para priorizar Temporada 1, indexacion cronologica multi-temporada en series con secuelas e identificador exacto de temporada/episodio."
       ],
-      "sha256": "bc8e846cf42f7aa5beff5af981029428a91dca9fbe3bc742192c78f77b42c468",
-      "sha256Sum": "bc8e846cf42f7aa5beff5af981029428a91dca9fbe3bc742192c78f77b42c468",
-      "sizeBytes": 82647,
-      "bundleBytes": 163585,
+      "sha256": "d79703d2914a37dc07ba0a471679712ca3a389603f18baa9cfe8488c9361a54d",
+      "sha256Sum": "d79703d2914a37dc07ba0a471679712ca3a389603f18baa9cfe8488c9361a54d",
+      "sizeBytes": 82585,
+      "bundleBytes": 163478,
       "downloadUrl": "public/repo/animelatinohd/plugin.zip",
       "zipUrl": "public/repo/animelatinohd/plugin.zip",
       "bundleUrl": "public/repo/animelatinohd/bundle.js",

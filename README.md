@@ -13,10 +13,10 @@ Repositorio multi-plugin compatible con KinoYomi y Hedon Haven (Pelisplus, SoloL
 
 | Plugin | ID (`codeName`) | Versión | Descarga directa | SHA-256 |
 | --- | --- | --- | --- | --- |
-| Pelisplus | `com.angel4833.pelisplus` | `v0.3.0` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/pelisplus/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/pelisplus/update.yaml) | `c4b1ba87d8ae...` |
-| SoloLatino | `com.angel4833.sololatino` | `v0.3.3` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/sololatino/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/sololatino/update.yaml) | `610cd37f5763...` |
-| PimpBunny | `com.angel4833.pimpbunny` | `v0.3.2` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/pimpbunny/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/pimpbunny/update.yaml) | `a9480d3cafa1...` |
-| AnimeLatinoHD | `com.angel4833.animelatinohd` | `v0.7.0` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/animelatinohd/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/animelatinohd/update.yaml) | `bc8e846cf42f...` |
+| Pelisplus | `com.angel4833.pelisplus` | `v0.3.0` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/pelisplus/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/pelisplus/update.yaml) | `70dffb09742a...` |
+| SoloLatino | `com.angel4833.sololatino` | `v0.3.3` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/sololatino/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/sololatino/update.yaml) | `3877deb20269...` |
+| PimpBunny | `com.angel4833.pimpbunny` | `v0.3.2` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/pimpbunny/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/pimpbunny/update.yaml) | `062f13f33bee...` |
+| AnimeLatinoHD | `com.angel4833.animelatinohd` | `v0.7.0` | [plugin.zip](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/animelatinohd/plugin.zip) · [update.yaml](https://raw.githubusercontent.com/angel4833/Plugins-alfa/main/public/repo/animelatinohd/update.yaml) | `d79703d2914a...` |
 
 ## Compilar y actualizar el repositorio
 

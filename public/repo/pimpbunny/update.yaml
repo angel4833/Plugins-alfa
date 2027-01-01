@@ -1,5 +1,5 @@
 version: v0.3.2
 downloadUrl: pimpbunny/plugin.zip
-sha256Sum: a9480d3cafa14799d24873d48703870b2e3814f0b688ee72929de659cb77d5e7
+sha256Sum: 062f13f33beee6937a21174f16c7cfad9743c0f7e2c09a74c94d1838da62cd16
 changelog:
   - 'Actualizacion v0.3.2: corta las peticiones 404 repetidas en canales/estudios y /videos/page/2/, evita sobrescribir el User-Agent nativo en thumbnailHttpHeaders para no romper las cookies de Bunny Shield en Coil, y detecta el desafio Establishing a secure connection para abortar reintentos redundantes.'

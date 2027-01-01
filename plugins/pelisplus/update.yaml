@@ -1,5 +1,5 @@
 version: v0.3.0
 downloadUrl: pelisplus/plugin.zip
-sha256Sum: c4b1ba87d8aec35c2c8567b11e79ff44b660d7587d0b1061f933c9afe2078387
+sha256Sum: 70dffb09742a597748fc4859a5817e1937493581df4d40283b2a8267efdc952b
 changelog:
   - Preserved multi-audio; Resolved all distinct language buckets instead of stopping after the first working embed; Added pure-QuickJS extractors for VOE, VidHide, StreamWish, Filemoon, LuluStream, DoodStream, OK.ru, Embed69, and Xupalace; Added IMDb rescue fallback when Vimeos embeds are still encoding or unavailable; Removed ES2020 optional chaining and nullish coalescing for universal QuickJS compatibility

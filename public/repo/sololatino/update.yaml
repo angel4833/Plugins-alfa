@@ -1,5 +1,5 @@
 version: v0.3.3
 downloadUrl: sololatino/plugin.zip
-sha256Sum: 610cd37f57635d9f4898e44c2ea4703be671ed583ddddad00f51591694771a5e
+sha256Sum: 3877deb2026939e412b8bb9673d5854c06031be07b90318a90cf2491a2e23fd6
 changelog:
   - 'v0.3.3: soporte completo para VidHigh y FileSunny (/api/stream/tracking con cifrado AES-128-CBC), preservacion de playlists maestras HLS con pista de audio separada (#EXT-X-MEDIA TYPE=AUDIO), correccion del extractor de xupalace.org para ignorar anuncios VAST (go_to_playerVast / latgw.fun) y procesar siempre dataLink, y eliminacion de peticiones POST invalidas a /api/player (HTTP 405).'

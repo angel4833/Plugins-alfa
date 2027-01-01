@@ -1,5 +1,5 @@
 version: v0.7.0
 downloadUrl: animelatinohd/plugin.zip
-sha256Sum: bc8e846cf42f7aa5beff5af981029428a91dca9fbe3bc742192c78f77b42c468
+sha256Sum: d79703d2914a37dc07ba0a471679712ca3a389603f18baa9cfe8488c9361a54d
 changelog:
   - 'v0.7.0: resolucion simultanea de multiples idiomas (Latino, Castellano, Subtitulado) y hasta 2 servidores compatibles por idioma en el selector de video, correccion de orden en busquedas para priorizar Temporada 1, indexacion cronologica multi-temporada en series con secuelas e identificador exacto de temporada/episodio.'
